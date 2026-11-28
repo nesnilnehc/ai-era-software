@@ -102,6 +102,21 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-11-25", "-", "Migrating our Messages API to Rust",
+     "Anthropic", "文章", "厂商", ["构造方式", "运行与问责"], ["observability", "orchestration"],
+     "https://www.anthropic.com/research/migrating-api-to-rust", "",
+     "用线上 Python 服务作为对照验证 Rust 迁移。模型只执行一次，输出在新实现中回放；系统将差异压缩为可分组的记录，再分派给智能体提出修复。修复经过沙箱或预发布验证及人工审查，并以线上差异是否消失复核。",
+     "相较用固定任务或已合并改动做离线对照，案例说明如何在不中断旧服务演进的情况下，以现有行为持续验收迁移，并区分输出匹配与方案可上线。厂商披露的是自身过程，原始流量及内部实现未公开。"),
+    ("2026-11-25", "-", "SmartLens: Turning AI Agent Changes into Learning, Review, and Risk Signals in the IDE",
+     "Independent Researcher (Vahid Etemadi); Universidad Rey Juan Carlos (Gregorio Robles)", "论文", "学界", ["构造方式", "运行与问责"], ["plugins", "observability", "empirical-study"],
+     "https://arxiv.org/abs/2611.34377", "",
+     "IntelliJ 插件用编辑器、文件和 Git 事件区分人、智能体与混合改动，结合历史信息为待提交文件排列审查优先级。作者在 12 个脚本场景和 8 个开源仓库上作初步观察，并公开插件源码、端到端测试与场景脚本。",
+     "相较在 PR 上复盘补丁和运行轨迹，插件把改动归因及供人打开的差异视图提前到提交前，且能检查实现。外部人工修改等事件也可能被误归类；脚本与仓库观察不证明它提高了真实团队的缺陷检出率。"),
+    ("2026-11-25", "-", "How Much Effort Does an AI Code Reviewer Need? Evidence from Claude 5.5 Models on Plausible-but-Wrong Patches",
+     "Trust My Bot (Zax Shen; Hanling Zhang); Independent Researcher (Zixu Wang)", "论文", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2611.33639", "",
+     "让三个 Claude 审查模型以三档推理努力分别检查相同的 90 个 Django 补丁，按增强测试和经核对的标签统计放过错误、驳回正确补丁及费用。论文区分预注册的 Opus 分析与另外两个模型的探索性比较。",
+     "相较只比较模型得分或改动范围，这项研究用同一组补丁测量审查投入、漏判与成本的取舍，公开逐次结果、标签调整及计算脚本。样本限于一个仓库，增强测试的判定也有边界，不能直接用来设通用合并规则。"),
     ("2026-11-25", "-", "Evaluating More with Less: Black-Box Test Selection for AI Agents",
      "Delft University of Technology (Ali Asgari; Mitchell Olsthoorn; Arie van Deursen; Annibale Panichella)", "论文", "学界", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2611.34617", "",
