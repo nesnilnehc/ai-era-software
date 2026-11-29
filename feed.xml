@@ -7,7 +7,18 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 25 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 27 Nov 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[资料] MiMoCode v0.1.18: Live skill discovery and user-turn catalog deltas</title>
+      <link>https://github.com/XiaomiMiMo/MiMo-Code/releases/tag/v0.1.18</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:448f59c685ae3c781aff13ccbe34f67270dd6659bc03922ebf425593bce82c08</guid>
+      <pubDate>Fri, 27 Nov 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-11-27。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+发布说明称技能目录可在已有会话中刷新。对应合并请求 #2840 展示按目录在用户回合等触发点重新扫描；首次提供完整目录，之后仅在新一轮首个助手步骤前写入增加、变更或移除的目录项。
+收录理由：相较静态分发与按需加载技能，这一实现处理了长会话如何看到技能变更，同时不必随目录变化重写系统提示。公开变更和测试设计说明的是目录可见性，不证明进行中的步骤会重新执行此前读到的指令。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[资料] Evaluating More with Less: Black-Box Test Selection for AI Agents</title>
       <link>https://arxiv.org/abs/2611.34617</link>
@@ -38,6 +49,17 @@
       <description>原文首发日期：2026-11-25。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 用线上 Python 服务作为对照验证 Rust 迁移。模型只执行一次，输出在新实现中回放；系统将差异压缩为可分组的记录，再分派给智能体提出修复。修复经过沙箱或预发布验证及人工审查，并以线上差异是否消失复核。
 收录理由：相较用固定任务或已合并改动做离线对照，案例说明如何在不中断旧服务演进的情况下，以现有行为持续验收迁移，并区分输出匹配与方案可上线。厂商披露的是自身过程，原始流量及内部实现未公开。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Visual Studio Code 1.148: Create Dev Containers for agent sessions</title>
+      <link>https://code.visualstudio.com/updates/v1_148</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:5c360d4dec9f23f964dc996419ba01c0998cc41cc40f7d76d0c4ff266667d927</guid>
+      <pubDate>Wed, 25 Nov 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-11-25。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+VS Code 1.148 的实验功能可在有 Docker 的本机或已连接主机为智能体会话创建 Ubuntu 容器，文件存放在 Docker 卷。另行启用交接后，现有任务可转到容器中的新会话继续并回报结果。
+收录理由：相较只在预先配置的开发容器中启动任务，说明了同一任务如何在开始后改用当前执行主机上的隔离容器，以及结果如何回到原会话。发布说明不证明环境完全可重现或隔离可替代权限控制。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
     </item>

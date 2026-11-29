@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-11-27", "-", "MiMoCode v0.1.18: Live skill discovery and user-turn catalog deltas",
+     "XiaomiMiMo", "文档", "厂商", ["构造方式", "运行与问责"], ["skills", "context-engineering"],
+     "https://github.com/XiaomiMiMo/MiMo-Code/releases/tag/v0.1.18", "",
+     "发布说明称技能目录可在已有会话中刷新。对应合并请求 #2840 展示按目录在用户回合等触发点重新扫描；首次提供完整目录，之后仅在新一轮首个助手步骤前写入增加、变更或移除的目录项。",
+     "相较静态分发与按需加载技能，这一实现处理了长会话如何看到技能变更，同时不必随目录变化重写系统提示。公开变更和测试设计说明的是目录可见性，不证明进行中的步骤会重新执行此前读到的指令。"),
+    ("2026-11-25", "-", "Visual Studio Code 1.148: Create Dev Containers for agent sessions",
+     "Microsoft", "文档", "厂商", ["构造方式", "运行与问责"], ["sandbox", "orchestration"],
+     "https://code.visualstudio.com/updates/v1_148", "",
+     "VS Code 1.148 的实验功能可在有 Docker 的本机或已连接主机为智能体会话创建 Ubuntu 容器，文件存放在 Docker 卷。另行启用交接后，现有任务可转到容器中的新会话继续并回报结果。",
+     "相较只在预先配置的开发容器中启动任务，说明了同一任务如何在开始后改用当前执行主机上的隔离容器，以及结果如何回到原会话。发布说明不证明环境完全可重现或隔离可替代权限控制。"),
     ("2026-11-25", "-", "Migrating our Messages API to Rust",
      "Anthropic", "文章", "厂商", ["构造方式", "运行与问责"], ["observability", "orchestration"],
      "https://www.anthropic.com/research/migrating-api-to-rust", "",
