@@ -102,6 +102,19 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-11-26", "-", "Waypoint: Collaborative Planning and Authorising with Coding Agents",
+     "Technical University of Munich (Ludwig Felder; Leon Cena; Chunyang Chen)", "论文", "学界",
+     ["界面与接入", "构造方式"], ["authorization", "empirical-study"],
+     "https://arxiv.org/abs/2611.36197", None,
+     "Waypoint 把编码智能体的计划拆成可批注、可修订的范围、假设、决策与验收条件；人批准特定版本后才交给智能体执行，并保留可追溯记录。作者用 10 人访谈形成设计，并由 16 人在同一个 Web 应用的两个任务中，与原生计划模式作组内比较。",
+     "相较目录内动态编排和交付验收材料，增加从执行前逐项修订、授权某一计划版本到跟踪执行的交互机制，并提供与原生计划模式的受控比较。研究比较两套组合流程，不分离单一功能效果，也未验证团队长期部署。"),
+    ("2026-11-26", "-", "Compiling Agent Traces into Typed Workflows for Cheaper and Faster Execution of Recurring Tasks",
+     "University of Alicante (Jorge García-Carrasco; Javier Sanchis; Sandra García-Ponsoda; Alejandro Maté; Juan Trujillo)", "论文", "学界",
+     ["应用内部", "构造方式"], ["orchestration", "empirical-study"],
+     "https://arxiv.org/abs/2611.36322", None,
+     "将成功执行轨迹编译成有类型的工作流图，区分代码或工具操作、有限选项决策及开放生成，运行时只在图声明的节点调用模型。作者在 AppWorld 的三类已知请求、30 个留出实例中比较工作流与完整智能体，报告逐次开销、耗时及编译成本。",
+     "相较现有动态工作流和编排框架，增加从轨迹生成可独立重跑的类型化图的具体机制，以及从单次成本推到重复执行回本次数的测量。留出的是应用状态而非全新请求类型，不将该结果视为生产负载或任意请求的验证。"),
+
     ("2026-11-27", "-", "MiMoCode v0.1.18: Live skill discovery and user-turn catalog deltas",
      "XiaomiMiMo", "文档", "厂商", ["构造方式", "运行与问责"], ["skills", "context-engineering"],
      "https://github.com/XiaomiMiMo/MiMo-Code/releases/tag/v0.1.18", "",
