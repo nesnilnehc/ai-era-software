@@ -102,6 +102,12 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-11-30", "-", "Early Adoption, Use, and Maintenance of the Agent Package Manager in Open-Source Software",
+     "Mahidol University; Kyushu University; Chulalongkorn University (Napasorn Lapprakobkit et al.)", "论文", "学界",
+     ["构造方式", "协议与生态"], ["skills", "empirical-study"],
+     "https://arxiv.org/abs/2611.40659", None,
+     "研究筛选 126 个公开 GitHub 仓库，分析 APM 清单、锁文件和提交历史，比较团队怎样声明、安装和维护智能体资源。作者观察到，包管理的技能等资源通常与手工维护的文件共存。",
+     "为目录中的技能分发机制补上仓库使用证据：区分清单声明的安装目标、锁文件记录的部署路径，以及项目原有资源的保留。样本要求同时出现清单和锁文件，不代表所有团队或运行时实际选中的技能。"),
     ("2026-11-26", "-", "Waypoint: Collaborative Planning and Authorising with Coding Agents",
      "Technical University of Munich (Ludwig Felder; Leon Cena; Chunyang Chen)", "论文", "学界",
      ["界面与接入", "构造方式"], ["authorization", "empirical-study"],
