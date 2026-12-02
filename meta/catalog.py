@@ -102,6 +102,13 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-01", "-", "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
+     "University of Massachusetts Amherst; Stevens Institute of Technology; University of Texas at Arlington (Xiaobo Chen; Yan Mo; Sihong He)",
+     "论文", "学界", ["构造方式", "运行与问责"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.02421", None,
+     "在两组人工构造模块和一组植入问题的真实函数上，将静态告警是否消失与文档约定的异常行为是否恢复分开测量。对照通用提醒、复读文档后的审查及检查异常行为的持续集成规则。真实函数组的个别子组结果是事后分析。",
+     "相较按测试通过或评审断言核对交付的材料，本研究在同一种错误行为上比较普通持续集成、依据文档约定的行为检查和追加审查，展示如何用独立行为测试区分告警消失与修复完成。作者仓可核对实验记录与汇总脚本；第三方源代码未随研究包分发。"),
+
     ("2026-11-30", "-", "Early Adoption, Use, and Maintenance of the Agent Package Manager in Open-Source Software",
      "Mahidol University; Kyushu University; Chulalongkorn University (Napasorn Lapprakobkit et al.)", "论文", "学界",
      ["构造方式", "协议与生态"], ["skills", "empirical-study"],

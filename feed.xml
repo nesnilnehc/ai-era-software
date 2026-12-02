@@ -7,19 +7,30 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 02 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>[问题] 团队包和项目里有同名 AI 技能：该用哪一份，怎么确认？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0003</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0003:9e6db670f0e3c9df284d27d8</guid>
-      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-02（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0003:eed6c0f8c4abbbd666e4d1f5</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-03（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
 研究价值：让换助手或升级技能包时的发布检查有据可查，避免看到了正确的安装目录，却走了另一套流程。场景为示意，并非某个仓库已出现的问题。
-已知：论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。
+已知：论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。 Codex 可同时列出两份同名技能，固定版本的源码测试按明确路径选中指定副本。Claude Code 本地同目录或文件名时，个人技能优先于项目技能，企业技能优先于两者；插件可用独立命令选择。
 未知：同名冲突多常见，哪种维护方式在团队的不同客户端上更省事，以及升级后能否持续保持相同的发布检查，尚无对照结果。
 候选：A 让团队包成为唯一正式来源，项目把额外检查写成不同名称。；B 让项目仓库成为正式来源，团队包只供初始化，不安装同名版本。</description>
       <category>构造方式</category>
       <category>协议与生态</category>
+    </item>
+    <item>
+      <title>[资料] Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</title>
+      <link>https://arxiv.org/abs/2612.02421</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:fab9696656d5f99156102c3c81c4915d2391ac9a7828658d67d57872344c065c</guid>
+      <pubDate>Tue, 01 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-01。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+在两组人工构造模块和一组植入问题的真实函数上，将静态告警是否消失与文档约定的异常行为是否恢复分开测量。对照通用提醒、复读文档后的审查及检查异常行为的持续集成规则。真实函数组的个别子组结果是事后分析。
+收录理由：相较按测试通过或评审断言核对交付的材料，本研究在同一种错误行为上比较普通持续集成、依据文档约定的行为检查和追加审查，展示如何用独立行为测试区分告警消失与修复完成。作者仓可核对实验记录与汇总脚本；第三方源代码未随研究包分发。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] Early Adoption, Use, and Maintenance of the Agent Package Manager in Open-Source Software</title>
