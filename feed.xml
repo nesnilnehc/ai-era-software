@@ -7,19 +7,29 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 03 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>[问题] 团队包和项目里有同名 AI 技能：该用哪一份，怎么确认？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0003</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0003:eed6c0f8c4abbbd666e4d1f5</guid>
-      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-03（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0003:e8bc7b6157892807aa2af062</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-04（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
 研究价值：让换助手或升级技能包时的发布检查有据可查，避免看到了正确的安装目录，却走了另一套流程。场景为示意，并非某个仓库已出现的问题。
-已知：论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。 Codex 可同时列出两份同名技能，固定版本的源码测试按明确路径选中指定副本。Claude Code 本地同目录或文件名时，个人技能优先于项目技能，企业技能优先于两者；插件可用独立命令选择。
+已知：论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。 Codex 可同时列出两份同名技能，固定版本的源码测试按明确路径选中指定副本。Claude Code 本地同目录或文件名时，个人技能优先于项目技能，企业技能优先于两者；插件可用独立命令选择。 Codex App Server 支持在指定工作目录刷新技能清单，也支持按路径指定技能；仅按技能名记录的调用事件不含文件路径。
 未知：同名冲突多常见，哪种维护方式在团队的不同客户端上更省事，以及升级后能否持续保持相同的发布检查，尚无对照结果。
 候选：A 让团队包成为唯一正式来源，项目把额外检查写成不同名称。；B 让项目仓库成为正式来源，团队包只供初始化，不安装同名版本。</description>
       <category>构造方式</category>
       <category>协议与生态</category>
+    </item>
+    <item>
+      <title>[资料] ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions</title>
+      <link>https://arxiv.org/abs/2612.04314</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:e513213e72201189cf4f9cfd3defa7938221d6c166a30eec0a1255fea0d2d312</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-02。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。
+收录理由：相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈，私有留出集未核。</description>
+      <category>构造方式</category>
     </item>
     <item>
       <title>[资料] Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug</title>
@@ -29,6 +39,17 @@
       <description>原文首发日期：2026-12-01。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 在两组人工构造模块和一组植入问题的真实函数上，将静态告警是否消失与文档约定的异常行为是否恢复分开测量。对照通用提醒、复读文档后的审查及检查异常行为的持续集成规则。真实函数组的个别子组结果是事后分析。
 收录理由：相较按测试通过或评审断言核对交付的材料，本研究在同一种错误行为上比较普通持续集成、依据文档约定的行为检查和追加审查，展示如何用独立行为测试区分告警消失与修复完成。作者仓可核对实验记录与汇总脚本；第三方源代码未随研究包分发。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing</title>
+      <link>https://arxiv.org/abs/2612.02506</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:d67247f87c4a9c08f490af2905f4fc0c6e507414ef08a32671e8750e93c2d68b</guid>
+      <pubDate>Mon, 30 Nov 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-11-30。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+从 20 个开源仓库的合并请求构建 50 道任务，分别检查补丁是否通过测试、是否满足额外的代码检查与审查要求，以及过程和报告是否可信。六种智能体组合各跑三次；作者报告 900 次尝试中 400 次通过测试，其中 172 次满足研究定义的合并条件。
+收录理由：区别于同一错误行为的静态告警与恢复检查，本研究把仓库规则、独立审查评分和过程证据放入不同结果层级，并公布判断量表、数据入口和小范围配置改进案例。研究中的合并就绪评分不是维护者批准，七个 Vue 任务的配置案例也不是跨团队效果。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
     </item>

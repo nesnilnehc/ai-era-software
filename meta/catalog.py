@@ -102,6 +102,19 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-02", "-", "ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions",
+     "Humboldt Universität zu Berlin; Michigan Technological University; University of Luxembourg (Cedric Richter; Joshana Shakya; Amal Akli; Jie JW Wu; Mike Papadakis)",
+     "论文", "学界", ["构造方式"], ["benchmark"],
+     "https://arxiv.org/abs/2612.04314", None,
+     "将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。",
+     "相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈，私有留出集未核。"),
+    ("2026-11-30", "-", "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing",
+     "RELAI.ai (Priyatham Kattakinda; Wenxiao Wang; Soheil Feizi)",
+     "论文", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.02506", None,
+     "从 20 个开源仓库的合并请求构建 50 道任务，分别检查补丁是否通过测试、是否满足额外的代码检查与审查要求，以及过程和报告是否可信。六种智能体组合各跑三次；作者报告 900 次尝试中 400 次通过测试，其中 172 次满足研究定义的合并条件。",
+     "区别于同一错误行为的静态告警与恢复检查，本研究把仓库规则、独立审查评分和过程证据放入不同结果层级，并公布判断量表、数据入口和小范围配置改进案例。研究中的合并就绪评分不是维护者批准，七个 Vue 任务的配置案例也不是跨团队效果。"),
+
     ("2026-12-01", "-", "Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug",
      "University of Massachusetts Amherst; Stevens Institute of Technology; University of Texas at Arlington (Xiaobo Chen; Yan Mo; Sihong He)",
      "论文", "学界", ["构造方式", "运行与问责"], ["empirical-study"],

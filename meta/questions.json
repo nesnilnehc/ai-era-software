@@ -466,11 +466,11 @@
       ],
       "basis": "APM 论文发现，包安装的资源常与项目手写文件同时保留。客户端还可能有自己的加载顺序。假设团队发了一份「发布检查」技能，而项目也有同名版本，工程师在让 AI 提交改动前要知道它实际会用哪份。",
       "value": "让换助手或升级技能包时的发布检查有据可查，避免看到了正确的安装目录，却走了另一套流程。场景为示意，并非某个仓库已出现的问题。",
-      "known": "论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。 Codex 可同时列出两份同名技能，固定版本的源码测试按明确路径选中指定副本。Claude Code 本地同目录或文件名时，个人技能优先于项目技能，企业技能优先于两者；插件可用独立命令选择。",
+      "known": "论文样本来自 126 个同时有 APM 清单和锁文件的公开仓库，能证明在此样本中两类资源经常共存，不能证明同名时实际选中谁。Google 文档列出一个具体例外：Antigravity CLI 的旧个人技能目录可盖过项目同名技能，App 不读取这两个旧目录。 Codex 可同时列出两份同名技能，固定版本的源码测试按明确路径选中指定副本。Claude Code 本地同目录或文件名时，个人技能优先于项目技能，企业技能优先于两者；插件可用独立命令选择。 Codex App Server 支持在指定工作目录刷新技能清单，也支持按路径指定技能；仅按技能名记录的调用事件不含文件路径。",
       "unknown": "同名冲突多常见，哪种维护方式在团队的不同客户端上更省事，以及升级后能否持续保持相同的发布检查，尚无对照结果。",
-      "next_step": "在临时仓放两份同名的虚构「发布检查」，各用不同的版本标记和随附清单。记录客户端版本、本地或云端及工作目录；用两个新会话分别试短名和客户端支持的显式选择，核对读取路径和清单输出。再模拟一次升级或加入项目特例。只看到列表不算选中；来源不符时不提交、不部署。",
+      "next_step": "在临时仓放两份同名的虚构「发布检查」，各用不同的版本标记和随附清单。先记录客户端版本和工作目录；若使用 Codex App Server，先刷新该目录的技能清单，再用两个新会话分别试短名和按路径选择。核对助手实际读取的文件和随附清单，再模拟升级。只看到列表或同名调用记录不算用对；无法确认时不提交、不部署。",
       "status": "待研究",
-      "updated": "2026-12-03",
+      "updated": "2026-12-04",
       "merged_into": null,
       "history": [
         {
@@ -480,6 +480,10 @@
         {
           "date": "2026-12-03",
           "reason": "补入 Codex、Claude Code 的同名发现和显式选择证据，区分列表出现、实际调用与读取随附文件，两种维护方案和状态不变。"
+        },
+        {
+          "date": "2026-12-04",
+          "reason": "补上发现、显式路径与实际读取的证据区别；修改验证步骤，不改变备选方案、分类或状态。"
         }
       ],
       "sources": [
@@ -517,6 +521,20 @@
           "url": "https://code.claude.com/docs/en/skills#resolve-skills-that-share-a-name",
           "checked": "2026-12-03",
           "evidence": "本地同目录或文件名时，企业高于个人、个人高于项目；插件技能可用带插件名的命令选择。Cowork 和云会话不读本机个人目录。"
+        },
+        {
+          "id": "codex-appserver-skills",
+          "title": "OpenAI · Codex App Server 技能接口",
+          "url": "https://learn.chatgpt.com/docs/app-server#skills",
+          "checked": "2026-12-04",
+          "evidence": "skills/list 可按工作目录刷新发现结果；turn/start 的结构化技能项含名称和文件路径。发现和指定来源是不同动作，未实测安装的客户端。"
+        },
+        {
+          "id": "codex-skill-event",
+          "title": "Codex 固定提交 · 技能调用事件字段",
+          "url": "https://github.com/openai/codex/blob/ccda77895f83ac80205680493468c896090feaf3/codex-rs/otel/README.md#L102-L116",
+          "checked": "2026-12-04",
+          "evidence": "调用事件分别记录显式注入和检测到的隐式使用；明确不包含资源路径，不等同任务完成，无法单靠同名事件确定读取的是哪一份文件。"
         }
       ],
       "basis_refs": [
@@ -528,13 +546,17 @@
         "antigravity-discovery",
         "codex-discovery",
         "codex-selection-test",
-        "claude-skill-discovery"
+        "claude-skill-discovery",
+        "codex-appserver-skills",
+        "codex-skill-event"
       ],
       "next_step_refs": [
         "antigravity-discovery",
         "codex-discovery",
         "codex-selection-test",
-        "claude-skill-discovery"
+        "claude-skill-discovery",
+        "codex-appserver-skills",
+        "codex-skill-event"
       ],
       "checks": [
         {
@@ -555,6 +577,15 @@
             "codex-discovery",
             "codex-selection-test",
             "claude-skill-discovery"
+          ]
+        },
+        {
+          "id": "V-003",
+          "date": "2026-12-04",
+          "result": "核对发现接口、文件路径指定方式及调用事件字段。可设计只读对照，但尚未观察真实客户端的自动选择，也未比较两个方案的维护效果。",
+          "source_refs": [
+            "codex-appserver-skills",
+            "codex-skill-event"
           ]
         }
       ],
