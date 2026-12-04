@@ -631,6 +631,104 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0004",
+      "title": "多仓库一起升级：哪些改动能合在一起审，哪些要逐仓看？",
+      "kind": "决策型",
+      "topics": [
+        "构造方式",
+        "运行与问责"
+      ],
+      "tags": [
+        "human-review"
+      ],
+      "basis": "Compose 按编辑形状与内容归并跨仓补丁，让人按组选中或退回，也保留单仓原差异。同一类改动出现在不同位置，不代表其业务含义都一样。",
+      "value": "示意：三个应用把同一个旧 SDK 调用换成新调用，其中一个应用还依赖旧版的超时行为。负责人要选审法：每仓都看，还是把常规改动一起审、把例外单独挑出。",
+      "known": "论文在 350 个仓库的一次 SDK 迁移中报告 4,036 处改动归为 11 组。每一处仍可回到对应补丁与检查记录；只有内容没变的评审决定才沿用。这个数量表明可以归组，不等于已经测出省了多少审查时间。",
+      "unknown": "没有同一批补丁的独立人工耗时和漏审对照，也不知道结构相同但语义不同的例外会不会被可靠标出。",
+      "next_step": "用同一组公开或合成 SDK 升级补丁做盲评：预先标出超时行为改变、缺少检查证据、常规替换三种样本，分别比较两种审法的耗时、漏例外和误报。关键例外未找到时不推广。",
+      "status": "待研究",
+      "updated": "2026-12-05",
+      "merged_into": null,
+      "history": [
+        {
+          "date": "2026-12-05",
+          "reason": "Compose 报告跨仓分组，但没有与逐仓审查直接比较耗时或漏审。新增比较题，复用既有 human-review 标签。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "compose-review",
+          "title": "Compose v1 §4 · 一组改动如何审与回查",
+          "url": "https://arxiv.org/html/2612.06202v1#S4",
+          "checked": "2026-12-05",
+          "evidence": "归组和聚类可回链单仓原差异；审批适用于指定快照范围，内容变化后不沿用旧批准。"
+        },
+        {
+          "id": "compose-evaluation",
+          "title": "Compose v1 §5.2 与 §6 · 350 仓迁移和评审限制",
+          "url": "https://arxiv.org/html/2612.06202v1#S5.SS2",
+          "checked": "2026-12-05",
+          "evidence": "作者报告把 4,036 处改动分 11 组，并给出按仓验证和调整；同样的改动是否正确仍要结合上下文。未取得内部原始记录。"
+        }
+      ],
+      "basis_refs": [
+        "compose-review"
+      ],
+      "known_refs": [
+        "compose-review",
+        "compose-evaluation"
+      ],
+      "next_step_refs": [
+        "compose-review",
+        "compose-evaluation"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2026-12-05",
+          "result": "核读原文 §4–6，确认归组和版本化验证的定义及案例数量；未复现，未发现逐仓审与分组审的耗时或漏审直接对照。",
+          "source_refs": [
+            "compose-review",
+            "compose-evaluation"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "逐仓核对补丁和测试后分别批准。",
+          "basis": "待评估做法：仓库负责人查看自己的补丁和超时测试。没测到关键路径的仓库先不批。",
+          "evidence_needed": "记录每仓是否识别超时差异和漏测、所用时间及重复查看次数。",
+          "conditions": "每个仓库能找到理解调用语境的人。",
+          "cost": "容易重复审相同修改，但每仓语境单独可见。",
+          "basis_refs": [
+            "compose-review"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "compose-evaluation"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "相同改动合在一起审，例外和无证据的仓单独审。",
+          "basis": "待评估做法：迁移负责人先看归组样例。超时语境不同、无验证或分组无法解释时拆出，交仓库负责人逐一查。",
+          "evidence_needed": "用与 A 相同的补丁和验收口径，记录审查耗时、遗漏的例外及误拆数量。",
+          "conditions": "每条都能定位到补丁和最新验证，无法确认同类时退回逐仓。",
+          "cost": "可少看重复差异，但要维护分组规则并人工核对漏出的例外。",
+          "basis_refs": [
+            "compose-review"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "compose-evaluation"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {

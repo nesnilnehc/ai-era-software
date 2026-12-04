@@ -7,7 +7,20 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 04 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 多仓库一起升级：哪些改动能合在一起审，哪些要逐仓看？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0004</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0004:6980c16f7042d9ecccd36822</guid>
+      <pubDate>Sat, 05 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-05（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：三个应用把同一个旧 SDK 调用换成新调用，其中一个应用还依赖旧版的超时行为。负责人要选审法：每仓都看，还是把常规改动一起审、把例外单独挑出。
+已知：论文在 350 个仓库的一次 SDK 迁移中报告 4,036 处改动归为 11 组。每一处仍可回到对应补丁与检查记录；只有内容没变的评审决定才沿用。这个数量表明可以归组，不等于已经测出省了多少审查时间。
+未知：没有同一批补丁的独立人工耗时和漏审对照，也不知道结构相同但语义不同的例外会不会被可靠标出。
+候选：A 逐仓核对补丁和测试后分别批准。；B 相同改动合在一起审，例外和无证据的仓单独审。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] 团队包和项目里有同名 AI 技能：该用哪一份，怎么确认？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0003</link>
@@ -22,13 +35,24 @@
       <category>协议与生态</category>
     </item>
     <item>
+      <title>[资料] Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations</title>
+      <link>https://arxiv.org/abs/2612.06202</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:2262316f7bd4382563e677b1594c6847d705e91d959b6e7a3cee7230b25d7945</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-03。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+Compose 将迁移目标、限制与验证要求固定为本轮契约，交由编码智能体逐仓修改。系统保存每仓补丁及其验证结果，按同类修改跨仓分组，将评审改正意见带入下一轮授权执行。作者报告十项历史迁移的回放，以及覆盖 350 个仓库的一次微软内部 SDK 迁移。
+收录理由：不同于单仓计划授权或新旧实现对照，此文给出跨仓复用同一迁移契约、将验证绑定到具体补丁版本、按编辑组或单处决定并只继承未改变内容的评审结果的设计。内部案例的运行数据未独立复核；编辑分组数量不等于人审耗时或缺陷下降。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
       <title>[资料] ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions</title>
       <link>https://arxiv.org/abs/2612.04314</link>
       <guid isPermaLink="false">urn:ai-era-software:material:e513213e72201189cf4f9cfd3defa7938221d6c166a30eec0a1255fea0d2d312</guid>
       <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
       <description>原文首发日期：2026-12-02。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。
-收录理由：相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈，私有留出集未核。</description>
+收录理由：相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈。作者将原私有留出集发布于公开仓库，固定版本文件首尾记录可核，未全量核对或重跑评测。</description>
       <category>构造方式</category>
     </item>
     <item>

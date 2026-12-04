@@ -102,12 +102,18 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-03", "-", "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
+     "Microsoft CoreAI (Pantazis Deligiannis; Rahee Ghosh Peshawaria; Gabriela Martinez Sanchez; Galen Hunt)",
+     "论文", "厂商", ["构造方式", "运行与问责"], ["orchestration", "authorization", "empirical-study"],
+     "https://arxiv.org/abs/2612.06202", None,
+     "Compose 将迁移目标、限制与验证要求固定为本轮契约，交由编码智能体逐仓修改。系统保存每仓补丁及其验证结果，按同类修改跨仓分组，将评审改正意见带入下一轮授权执行。作者报告十项历史迁移的回放，以及覆盖 350 个仓库的一次微软内部 SDK 迁移。",
+     "不同于单仓计划授权或新旧实现对照，此文给出跨仓复用同一迁移契约、将验证绑定到具体补丁版本、按编辑组或单处决定并只继承未改变内容的评审结果的设计。内部案例的运行数据未独立复核；编辑分组数量不等于人审耗时或缺陷下降。"),
     ("2026-12-02", "-", "ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions",
      "Humboldt Universität zu Berlin; Michigan Technological University; University of Luxembourg (Cedric Richter; Joshana Shakya; Amal Akli; Jie JW Wu; Mike Papadakis)",
      "论文", "学界", ["构造方式"], ["benchmark"],
      "https://arxiv.org/abs/2612.04314", None,
      "将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。",
-     "相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈，私有留出集未核。"),
+     "相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈。作者将原私有留出集发布于公开仓库，固定版本文件首尾记录可核，未全量核对或重跑评测。"),
     ("2026-11-30", "-", "MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing",
      "RELAI.ai (Priyatham Kattakinda; Wenxiao Wang; Soheil Feizi)",
      "论文", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
