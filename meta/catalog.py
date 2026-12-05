@@ -102,6 +102,17 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-03", "-", "Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation",
+     "You Liu; Quanchao Lu (no affiliation stated)", "论文", "个人", ["构造方式", "运行与问责"],
+     ["sandbox", "observability", "empirical-study"], "https://arxiv.org/abs/2612.04803", None,
+     "用操作级记录区分任务中止、后端资源消失与资源占用。在 OpenSandbox 的 18 次受控试验中，12 次普通销毁或已取得容器标识后的取消在首次回查时均无残留；6 次后端已受理但客户端尚未取得标识的取消均有超过 30 秒的残留。",
+     "相较以创建、隔离或恢复为重点的沙箱材料，此文比较了取消发生在标识交付前后的清理责任，并用同一试验编号关联取消、删除、后端回查与资源占用。作者公开逐次记录；结果限于一个后端与受控场景，不估计其他系统的残留率。"),
+    ("2026-12-03", "-", "Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems",
+     "University of North Carolina Wilmington; Oakland University (Meriem Mastouri; Emna Ksontini; Amine Barrak)",
+     "论文", "学界", ["构造方式", "运行与问责"],
+     ["orchestration", "empirical-study"], "https://arxiv.org/abs/2612.05071", None,
+     "对 443 个带部署文件的开源 LangGraph 项目，按代码区分固定流程、单智能体和多智能体，比较仓库介绍、实际执行结构及容器部署。作者报告，样本中 67.3% 属固定流程或单智能体。",
+     "相较编排框架文档及模拟任务对照，此研究把仓库自述、可调用的内层智能体与部署容器分别计量，展示不能从外层流程图或容器数直接推定智能体数量。样本来自满足筛选条件的 LangGraph 仓库，属于静态分析，不代表全部部署或运行效果。"),
     ("2026-12-03", "-", "Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations",
      "Microsoft CoreAI (Pantazis Deligiannis; Rahee Ghosh Peshawaria; Gabriela Martinez Sanchez; Galen Hunt)",
      "论文", "厂商", ["构造方式", "运行与问责"], ["orchestration", "authorization", "empirical-study"],

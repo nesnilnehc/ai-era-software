@@ -729,12 +729,101 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0005",
+      "title": "AI 任务已取消，谁来确认临时环境真的关了？",
+      "kind": "决策型",
+      "topics": [
+        "构造方式",
+        "运行与问责"
+      ],
+      "tags": [
+        "resource-cleanup"
+      ],
+      "basis": "论文把取消返回和后端查不到目标环境作为两个事件。在作者的 OpenSandbox 试验中，后端已受理但客户端还没取得环境编号时，单靠客户端取消无法确认清理。",
+      "value": "示意：代码助手申请临时环境后，你点了取消。界面可以先显示任务停止，但运维还得确定环境没有继续占用。要决定的是：交给后端到期回收，还是让调度器主动找回并核查？",
+      "known": "18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。",
+      "unknown": "还不知道在其他后端上，两种做法各要多久才能确认环境消失、会占用多少资源，以及发生重试时是否会误清另一个任务的环境。",
+      "next_step": "用两个隔离的合成任务验证：一个取消时未拿到环境编号，另一个必须继续运行。比较两种做法确认回收的时间、仍占用的资源和错删数。不能定位目标或确认回收时保留待核状态。",
+      "status": "待研究",
+      "updated": "2026-12-06",
+      "merged_into": null,
+      "history": [
+        {
+          "date": "2026-12-06",
+          "reason": "新增取消和实际回收的责任比较，增加可复用于临时环境治理的资源回收标签。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "reclamation-probe",
+          "title": "Cancellation Is Not Reclamation v1 §4 · 取消与回收试验",
+          "url": "https://arxiv.org/html/2612.04803v1#S4",
+          "checked": "2026-12-06",
+          "evidence": "作者比较三种终止路径及两种生命周期策略，记录容器是否仍存在；在单一 OpenSandbox Docker 后端完成。"
+        }
+      ],
+      "basis_refs": [
+        "reclamation-probe"
+      ],
+      "known_refs": [
+        "reclamation-probe"
+      ],
+      "next_step_refs": [
+        "reclamation-probe"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2026-12-06",
+          "result": "核对论文 §4 和作者发布的试验记录；未运行环境，也未比较调度器主动回收方案。",
+          "source_refs": [
+            "reclamation-probe"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "后端按事先约定的期限回收，值守方到期查证。",
+          "basis": "待评估做法：客户端取消后不猜环境编号；后端按租约处理。到期仍不能确认时交给值守人员，不标记已回收。",
+          "evidence_needed": "确认试验后端到期确实回收、回查能分辨两个目标，记录等待期间的资源占用。",
+          "conditions": "后端具备独立的租约和可靠回查。",
+          "cost": "实现较少，但可能要等待到期，期间环境仍占资源。",
+          "basis_refs": [
+            "reclamation-probe"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "reclamation-probe"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "调度器凭创建前登记的任务编号，主动找回并取消残留环境。",
+          "basis": "待评估做法：发送创建请求前登记可在后端查询的编号；取消后按该编号找到目标、发起回收并回查。找不到或无法区分时停止自动清理。",
+          "evidence_needed": "证明断线和重试后仍能唯一对应，且目标消失时另一个任务不受影响。",
+          "conditions": "后端支持稳定的创建关联编号或等价的精确查询。",
+          "cost": "可能较早释放资源，但要维护任务与资源的映射、权限和异常处理。",
+          "basis_refs": [
+            "reclamation-probe"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "reclamation-probe"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {
     "human-review": "人工复核",
     "merge-gate": "合并门禁",
     "retry-evidence": "重试证据",
-    "skill-source-resolution": "技能来源核对"
+    "skill-source-resolution": "技能来源核对",
+    "resource-cleanup": "资源回收"
   }
 }

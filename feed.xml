@@ -7,7 +7,20 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 05 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] AI 任务已取消，谁来确认临时环境真的关了？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0005</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0005:8a9c1d05ae6376243ebf3119</guid>
+      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-06（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：代码助手申请临时环境后，你点了取消。界面可以先显示任务停止，但运维还得确定环境没有继续占用。要决定的是：交给后端到期回收，还是让调度器主动找回并核查？
+已知：18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。
+未知：还不知道在其他后端上，两种做法各要多久才能确认环境消失、会占用多少资源，以及发生重试时是否会误清另一个任务的环境。
+候选：A 后端按事先约定的期限回收，值守方到期查证。；B 调度器凭创建前登记的任务编号，主动找回并取消残留环境。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] 多仓库一起升级：哪些改动能合在一起审，哪些要逐仓看？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0004</link>
@@ -42,6 +55,28 @@
       <description>原文首发日期：2026-12-03。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 Compose 将迁移目标、限制与验证要求固定为本轮契约，交由编码智能体逐仓修改。系统保存每仓补丁及其验证结果，按同类修改跨仓分组，将评审改正意见带入下一轮授权执行。作者报告十项历史迁移的回放，以及覆盖 350 个仓库的一次微软内部 SDK 迁移。
 收录理由：不同于单仓计划授权或新旧实现对照，此文给出跨仓复用同一迁移契约、将验证绑定到具体补丁版本、按编辑组或单处决定并只继承未改变内容的评审结果的设计。内部案例的运行数据未独立复核；编辑分组数量不等于人审耗时或缺陷下降。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems</title>
+      <link>https://arxiv.org/abs/2612.05071</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:1df3adc4219656afcee122d7348ac4921e8fe5f393b6592fd71ecf3fb015f7d4</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-03。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+对 443 个带部署文件的开源 LangGraph 项目，按代码区分固定流程、单智能体和多智能体，比较仓库介绍、实际执行结构及容器部署。作者报告，样本中 67.3% 属固定流程或单智能体。
+收录理由：相较编排框架文档及模拟任务对照，此研究把仓库自述、可调用的内层智能体与部署容器分别计量，展示不能从外层流程图或容器数直接推定智能体数量。样本来自满足筛选条件的 LangGraph 仓库，属于静态分析，不代表全部部署或运行效果。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation</title>
+      <link>https://arxiv.org/abs/2612.04803</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:18fed944e6960a5ce9f4000a2918b7e35116e9f45a01bd6ca684de27378e38e1</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-03。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+用操作级记录区分任务中止、后端资源消失与资源占用。在 OpenSandbox 的 18 次受控试验中，12 次普通销毁或已取得容器标识后的取消在首次回查时均无残留；6 次后端已受理但客户端尚未取得标识的取消均有超过 30 秒的残留。
+收录理由：相较以创建、隔离或恢复为重点的沙箱材料，此文比较了取消发生在标识交付前后的清理责任，并用同一试验编号关联取消、删除、后端回查与资源占用。作者公开逐次记录；结果限于一个后端与受控场景，不估计其他系统的残留率。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
     </item>
