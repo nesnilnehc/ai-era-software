@@ -102,6 +102,12 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-03", "-", "Diagnosing State Validity in Agent-Generated Code",
+     "Invisible Technologies Inc. (Abhishek Kaushik; Jordan Feldstein; Dalila Pîrvu; Krishnendu Ray; Leo Tsourides)",
+     "论文", "厂商", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.05893", None,
+     "研究复查七项精确优化任务中通过全部隐藏测试的 15 份智能体生成程序，用证明、穷举或按题意核验的可行方案确认错误。一个程序最多保留 200 个当前得分最高的历史：候选从 200 增到 201 时，唯一能达到最优结果的历史被丢弃，输出从 1,002 变为 1,001。",
+     "相比只报告通过率或发现错误路径的研究，此文给出在保留上限两侧构造相邻输入、指认被丢弃的状态、再用单处改动核对原因的方法。该例移除上限后恢复特定输入的最优值，但原隐藏测试有两项超时；回顾性筛选的程序不用于估算总体错误率。"),
     ("2026-12-03", "-", "Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation",
      "You Liu; Quanchao Lu (no affiliation stated)", "论文", "个人", ["构造方式", "运行与问责"],
      ["sandbox", "observability", "empirical-study"], "https://arxiv.org/abs/2612.04803", None,

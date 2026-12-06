@@ -7,17 +7,17 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 06 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>[问题] AI 任务已取消，谁来确认临时环境真的关了？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0005</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0005:8a9c1d05ae6376243ebf3119</guid>
-      <pubDate>Sun, 06 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-06（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0005:a459793415937723b6ab1f8d</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-07（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
 研究价值：示意：代码助手申请临时环境后，你点了取消。界面可以先显示任务停止，但运维还得确定环境没有继续占用。要决定的是：交给后端到期回收，还是让调度器主动找回并核查？
-已知：18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。
-未知：还不知道在其他后端上，两种做法各要多久才能确认环境消失、会占用多少资源，以及发生重试时是否会误清另一个任务的环境。
-候选：A 后端按事先约定的期限回收，值守方到期查证。；B 调度器凭创建前登记的任务编号，主动找回并取消残留环境。</description>
+已知：18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。另一套 Kubernetes 试验中，使用归属校验保住了同名但属于他人的环境（40/40）；无条件删除的对照组在 40/40 次同名冲突试验中均误删。
+未知：两篇研究的后端和条件不同，不能比较主动查找与到期回收的速度、占用和误删率；也未证明创建后断线时，指定后端能始终找齐残留且正确区分重试。
+候选：A 后端按事先约定的期限回收，值守方到期查证。；B 调度器凭创建前登记的本次尝试编号，主动找回并取消残留环境。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
     </item>
@@ -46,6 +46,16 @@
 候选：A 让团队包成为唯一正式来源，项目把额外检查写成不同名称。；B 让项目仓库成为正式来源，团队包只供初始化，不安装同名版本。</description>
       <category>构造方式</category>
       <category>协议与生态</category>
+    </item>
+    <item>
+      <title>[资料] Diagnosing State Validity in Agent-Generated Code</title>
+      <link>https://arxiv.org/abs/2612.05893</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:ee0dcbbe09b20f02474123cfa0813ad8992b5ad937bfab927f4d9cbca56b8994</guid>
+      <pubDate>Thu, 03 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-03。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究复查七项精确优化任务中通过全部隐藏测试的 15 份智能体生成程序，用证明、穷举或按题意核验的可行方案确认错误。一个程序最多保留 200 个当前得分最高的历史：候选从 200 增到 201 时，唯一能达到最优结果的历史被丢弃，输出从 1,002 变为 1,001。
+收录理由：相比只报告通过率或发现错误路径的研究，此文给出在保留上限两侧构造相邻输入、指认被丢弃的状态、再用单处改动核对原因的方法。该例移除上限后恢复特定输入的最优值，但原隐藏测试有两项超时；回顾性筛选的程序不用于估算总体错误率。</description>
+      <category>构造方式</category>
     </item>
     <item>
       <title>[资料] Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations</title>
