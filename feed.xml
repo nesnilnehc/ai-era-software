@@ -48,6 +48,27 @@
       <category>协议与生态</category>
     </item>
     <item>
+      <title>[资料] ReviewBench-M: Evaluating Repository-Level Maintainability Agents from Real Code Reviews</title>
+      <link>https://arxiv.org/abs/2612.07307</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:da39e077a2e1536b27a97560240cc5d0c9291c4f286f0134aba543cdc2d96950</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-04。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+把 91 个仓库中 100 项真实评审意见变成修改任务，起始代码的测试已经通过。先核构建、改动范围与测试执行，再由三个模型分别判断补丁是否响应原评审意见、保留行为并改善结构；另记录静态结构指标。论文的 1,300 次尝试中，1,171 次通过第一关。
+收录理由：与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。原仓现名 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents</title>
+      <link>https://arxiv.org/abs/2612.07624</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:afe6f9b88e6840ae031d276ec451a2027ddc950f25178c33c5c07f6dc757d73b</guid>
+      <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-04。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+在智能体提交合并请求前或请求更新时，将它与仓内仍开放的请求比较。先去除智能体的重复模板，用文本和链接排序，再对候选读取代码差异，并说明重叠依据。对 8 个仓库的 341 个维护者标注重复请求，作者报告默认阈值只提示约 29%。
+收录理由：区别于评审单个补丁或按已登记任务防重复，Jinx 从开放队列寻找已经有人在做的工作，在提交前提示，并用回放分开衡量找对候选与是否真的发出提醒。原仓固定版可核评测入口；在历史智能体子集，简单链接规则略优，不将回放结果当维护工时节省。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
       <title>[资料] Diagnosing State Validity in Agent-Generated Code</title>
       <link>https://arxiv.org/abs/2612.05893</link>
       <guid isPermaLink="false">urn:ai-era-software:material:ee0dcbbe09b20f02474123cfa0813ad8992b5ad937bfab927f4d9cbca56b8994</guid>

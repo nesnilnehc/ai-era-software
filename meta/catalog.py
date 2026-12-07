@@ -102,6 +102,18 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-04", "-", "ReviewBench-M: Evaluating Repository-Level Maintainability Agents from Real Code Reviews",
+     "Peking University; Microsoft Research (Peiyang Liu; Liang Wang; Nan Yang; Furu Wei; Xi Wang; Wei Ye)",
+     "论文", "学界", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.07307", None,
+     "把 91 个仓库中 100 项真实评审意见变成修改任务，起始代码的测试已经通过。先核构建、改动范围与测试执行，再由三个模型分别判断补丁是否响应原评审意见、保留行为并改善结构；另记录静态结构指标。论文的 1,300 次尝试中，1,171 次通过第一关。",
+     "与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。原仓现名 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。"),
+    ("2026-12-04", "-", "Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents",
+     "Harshul Jain; Saurabh Yergattikar; Tanya Sah; Parv Khatri (Independent Researchers)",
+     "论文", "个人", ["构造方式", "运行与问责"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.07624", None,
+     "在智能体提交合并请求前或请求更新时，将它与仓内仍开放的请求比较。先去除智能体的重复模板，用文本和链接排序，再对候选读取代码差异，并说明重叠依据。对 8 个仓库的 341 个维护者标注重复请求，作者报告默认阈值只提示约 29%。",
+     "区别于评审单个补丁或按已登记任务防重复，Jinx 从开放队列寻找已经有人在做的工作，在提交前提示，并用回放分开衡量找对候选与是否真的发出提醒。原仓固定版可核评测入口；在历史智能体子集，简单链接规则略优，不将回放结果当维护工时节省。"),
     ("2026-12-03", "-", "Diagnosing State Validity in Agent-Generated Code",
      "Invisible Technologies Inc. (Abhishek Kaushik; Jordan Feldstein; Dalila Pîrvu; Krishnendu Ray; Leo Tsourides)",
      "论文", "厂商", ["构造方式"], ["benchmark", "empirical-study"],
