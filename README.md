@@ -18,7 +18,7 @@
 
 - **要交互探索**：[AI 重构软件 · 一手材料](https://ai-era-software.nesnilnehc.top)，公开访问，无需登录。提供七主题导览、材料关系图（手机端为主题分支图）、搜索筛选和原文入口。
 
-- **要数据**：[`index.tsv`](index.tsv)，270 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
+- **要数据**：[`index.tsv`](index.tsv)，272 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
 
 - **要翻看**：本页下方的[清单表](#清单按发布时间倒序)，按首发时间倒序。
 
@@ -37,9 +37,9 @@ rg 'MCP' index.tsv
 rg '商业与组织' index.tsv
 ```
 
-**抓取记录最近更新：2026-09-23**——140／270 条有与当前出处一致的抓取记录，其余 130 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
+**抓取记录最近更新：2026-09-23**——140／272 条有与当前出处一致的抓取记录，其余 132 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
 
-**内容摘要：268／270 条已核实补齐**——摘要只概括原文事实，不含评价。
+**内容摘要：270／272 条已核实补齐**——摘要只概括原文事实，不含评价。
 
 以下条目暂不提供摘要：
 
@@ -50,12 +50,14 @@ rg '商业与组织' index.tsv
 
 | 日期 | 材料 | 出品方（品牌；代表产品/项目） | 分类 |
 |---|---|---|---|
-| 2026-12-04 | [ReviewBench-M: Evaluating Repository-Level Maintainability Agents from Real Code Reviews](https://arxiv.org/abs/2612.07307)<br>论文 · 学界<br>摘要：把 91 个仓库中 100 项真实评审意见变成修改任务，起始代码的测试已经通过。先核构建、改动范围与测试执行，再由三个模型分别判断补丁是否响应原评审意见、保留行为并改善结构；另记录静态结构指标。论文的 1,300 次尝试中，1,171 次通过第一关。<br>收录理由：与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。原仓现名 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。 | Peking University; Microsoft Research (Peiyang Liu; Liang Wang; Nan Yang; Furu Wei; Xi Wang; Wei Ye) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
+| 2026-12-07 | [When Failures Are Treated as Successes: A Contract-Guided Study of Agent Integrations](https://arxiv.org/abs/2612.10809)<br>论文 · 学界<br>摘要：比较五种开源框架实现的九条工具结果转换路径，对照原有失败路径、框架错误通道与成功调用。作者观察到，一处序列化修复可保留传输层错误，后续请求却仍标记成功；另一组 270 次受控运行中，有的继续决策相同，但内部连续错误计数不同。<br>收录理由：区别于应用代码的异常处理回归，论文检查工具调用从协议进入框架再交给下游时是否仍被识别为失败，并通过逐步回查区分接口契约缺陷、依赖前提的情形及允许的框架策略差异。固定原仓公开转换对照、计数轨迹与校验入口；此处未重跑。 | Tongji University (Tairan Dan) | **主题** `构造方式` `协议与生态` `运行与问责`<br>**标签** `empirical-study` `实证测量` |
+| 2026-12-04 → 2026-12-07 | [GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews](https://arxiv.org/abs/2612.07307)<br>论文 · 学界<br>摘要：把 91 个仓库中 100 项真实评审意见变成修改任务，起始代码的测试已经通过。先核构建、改动范围与测试执行，再由三个模型分别判断补丁是否响应原评审意见、保留行为并改善结构；另记录静态结构指标。论文的 1,300 次尝试中，1,171 次通过第一关。<br>收录理由：与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。论文 v1 原名 ReviewBench-M，v2 与作者仓使用 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。 | Peking University; Microsoft Research (Peiyang Liu; Liang Wang; Nan Yang; Furu Wei; Xi Wang; Wei Ye) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
 | 2026-12-04 | [Jinx: Explainable Duplicate Warnings for Pull Requests from Coding Agents](https://arxiv.org/abs/2612.07624)<br>论文 · 个人<br>摘要：在智能体提交合并请求前或请求更新时，将它与仓内仍开放的请求比较。先去除智能体的重复模板，用文本和链接排序，再对候选读取代码差异，并说明重叠依据。对 8 个仓库的 341 个维护者标注重复请求，作者报告默认阈值只提示约 29%。<br>收录理由：区别于评审单个补丁或按已登记任务防重复，Jinx 从开放队列寻找已经有人在做的工作，在提交前提示，并用回放分开衡量找对候选与是否真的发出提醒。原仓固定版可核评测入口；在历史智能体子集，简单链接规则略优，不将回放结果当维护工时节省。 | Harshul Jain; Saurabh Yergattikar; Tanya Sah; Parv Khatri (Independent Researchers) | **主题** `构造方式` `运行与问责`<br>**标签** `empirical-study` `实证测量` |
 | 2026-12-03 | [Diagnosing State Validity in Agent-Generated Code](https://arxiv.org/abs/2612.05893)<br>论文 · 厂商<br>摘要：研究复查七项精确优化任务中通过全部隐藏测试的 15 份智能体生成程序，用证明、穷举或按题意核验的可行方案确认错误。一个程序最多保留 200 个当前得分最高的历史：候选从 200 增到 201 时，唯一能达到最优结果的历史被丢弃，输出从 1,002 变为 1,001。<br>收录理由：相比只报告通过率或发现错误路径的研究，此文给出在保留上限两侧构造相邻输入、指认被丢弃的状态、再用单处改动核对原因的方法。该例移除上限后恢复特定输入的最优值，但原隐藏测试有两项超时；回顾性筛选的程序不用于估算总体错误率。 | Invisible Technologies Inc. (Abhishek Kaushik; Jordan Feldstein; Dalila Pîrvu; Krishnendu Ray; Leo Tsourides) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
 | 2026-12-03 | [Cancellation Is Not Reclamation: Cleanup Ownership and Resource Accounting in Software-Agent Evaluation](https://arxiv.org/abs/2612.04803)<br>论文 · 个人<br>摘要：用操作级记录区分任务中止、后端资源消失与资源占用。在 OpenSandbox 的 18 次受控试验中，12 次普通销毁或已取得容器标识后的取消在首次回查时均无残留；6 次后端已受理但客户端尚未取得标识的取消均有超过 30 秒的残留。<br>收录理由：相较以创建、隔离或恢复为重点的沙箱材料，此文比较了取消发生在标识交付前后的清理责任，并用同一试验编号关联取消、删除、后端回查与资源占用。作者公开逐次记录；结果限于一个后端与受控场景，不估计其他系统的残留率。 | You Liu; Quanchao Lu (no affiliation stated) | **主题** `构造方式` `运行与问责`<br>**标签** `sandbox` `沙箱` `observability` `可观测` `empirical-study` `实证测量` |
 | 2026-12-03 | [Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems](https://arxiv.org/abs/2612.05071)<br>论文 · 学界<br>摘要：对 443 个带部署文件的开源 LangGraph 项目，按代码区分固定流程、单智能体和多智能体，比较仓库介绍、实际执行结构及容器部署。作者报告，样本中 67.3% 属固定流程或单智能体。<br>收录理由：相较编排框架文档及模拟任务对照，此研究把仓库自述、可调用的内层智能体与部署容器分别计量，展示不能从外层流程图或容器数直接推定智能体数量。样本来自满足筛选条件的 LangGraph 仓库，属于静态分析，不代表全部部署或运行效果。 | University of North Carolina Wilmington; Oakland University (Meriem Mastouri; Emna Ksontini; Amine Barrak) | **主题** `构造方式` `运行与问责`<br>**标签** `orchestration` `编排` `empirical-study` `实证测量` |
 | 2026-12-03 | [Compose: Orchestrating Coding Agents for Large-Scale Multi-Repository Code Migrations](https://arxiv.org/abs/2612.06202)<br>论文 · 厂商<br>摘要：Compose 将迁移目标、限制与验证要求固定为本轮契约，交由编码智能体逐仓修改。系统保存每仓补丁及其验证结果，按同类修改跨仓分组，将评审改正意见带入下一轮授权执行。作者报告十项历史迁移的回放，以及覆盖 350 个仓库的一次微软内部 SDK 迁移。<br>收录理由：不同于单仓计划授权或新旧实现对照，此文给出跨仓复用同一迁移契约、将验证绑定到具体补丁版本、按编辑组或单处决定并只继承未改变内容的评审结果的设计。内部案例的运行数据未独立复核；编辑分组数量不等于人审耗时或缺陷下降。 | Microsoft CoreAI (Pantazis Deligiannis; Rahee Ghosh Peshawaria; Gabriela Martinez Sanchez; Galen Hunt) | **主题** `构造方式` `运行与问责`<br>**标签** `orchestration` `编排` `authorization` `身份与授权` `empirical-study` `实证测量` |
+| 2026-12-02 | [Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It](https://arxiv.org/abs/2612.04613)<br>论文 · 厂商<br>摘要：在同一编码智能体执行框架中，用 14 个模型比较 500 项 SWE-bench Verified 任务在有无额外改动限制时的补丁。作者按人类参考补丁计算的平均改动规模比下降约 40%，排除测试文件后下降约 14%；总体任务解决率差异未达显著，个别模型结果方向不同。<br>收录理由：相较生成后逐块删除并重跑测试，此研究把少做未要求改动写入实现前的指令，并对照测试文件、其他文件及任务解决结果。原文提供提示、各模型表格和反复运行的变动范围；单一参考补丁不是最小正确解，规模指标也不等于实际审查工时。 | Amazon (Jay Desai; Fanyou Wu; Srinivasan H. Sengamedu) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
 | 2026-12-02 | [ClarifySDK: A Benchmark and Development Kit for Coding Assistants that Ask Questions](https://arxiv.org/abs/2612.04314)<br>论文 · 学界<br>摘要：将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。<br>收录理由：相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈。作者将原私有留出集发布于公开仓库，固定版本文件首尾记录可核，未全量核对或重跑评测。 | Humboldt Universität zu Berlin; Michigan Technological University; University of Luxembourg (Cedric Richter; Joshana Shakya; Amal Akli; Jie JW Wu; Mike Papadakis) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` |
 | 2026-12-01 | [Green CI, Swallowed Errors: LLM Agents Clear Warnings but Keep the Bug](https://arxiv.org/abs/2612.02421)<br>论文 · 学界<br>摘要：在两组人工构造模块和一组植入问题的真实函数上，将静态告警是否消失与文档约定的异常行为是否恢复分开测量。对照通用提醒、复读文档后的审查及检查异常行为的持续集成规则。真实函数组的个别子组结果是事后分析。<br>收录理由：相较按测试通过或评审断言核对交付的材料，本研究在同一种错误行为上比较普通持续集成、依据文档约定的行为检查和追加审查，展示如何用独立行为测试区分告警消失与修复完成。作者仓可核对实验记录与汇总脚本；第三方源代码未随研究包分发。 | University of Massachusetts Amherst; Stevens Institute of Technology; University of Texas at Arlington (Xiaobo Chen; Yan Mo; Sihong He) | **主题** `构造方式` `运行与问责`<br>**标签** `empirical-study` `实证测量` |
 | 2026-11-30 | [MergeReady-Bench: Evaluating and Improving Coding Agents Beyond Test Passing](https://arxiv.org/abs/2612.02506)<br>论文 · 厂商<br>摘要：从 20 个开源仓库的合并请求构建 50 道任务，分别检查补丁是否通过测试、是否满足额外的代码检查与审查要求，以及过程和报告是否可信。六种智能体组合各跑三次；作者报告 900 次尝试中 400 次通过测试，其中 172 次满足研究定义的合并条件。<br>收录理由：区别于同一错误行为的静态告警与恢复检查，本研究把仓库规则、独立审查评分和过程证据放入不同结果层级，并公布判断量表、数据入口和小范围配置改进案例。研究中的合并就绪评分不是维护者批准，七个 Vue 任务的配置案例也不是跨团队效果。 | RELAI.ai (Priyatham Kattakinda; Wenxiao Wang; Soheil Feizi) | **主题** `构造方式` `运行与问责`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
@@ -325,7 +327,7 @@ rg '商业与组织' index.tsv
 
 **首发**是原文第一次出现的日子：论文取 arXiv v1 的投稿日，代码仓取仓库创建日，网页取互联网档案馆最早快照——快照是**下界**，只能证明该 URL 至少此时已存在。
 
-**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。270 条里实填 83 条。
+**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。272 条里实填 84 条。
 
 **出品方**按原文署名填写，arXiv 取正文首页的机构（HTML 作者块或 PDF 第 1 页）；原文未署机构时写明并附作者名。为读者识别来源，能由出处核实且有帮助时，另按「出品方（品牌；代表产品/项目）」显示；品牌与出品方同名时省去重复品牌。无关或无法核实的条目留空，不从标题猜关联。
 
@@ -337,24 +339,24 @@ rg '商业与组织' index.tsv
 
 **体裁**：6 选一，互斥。
 
-`论文`（140） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（49）
+`论文`（142） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（49）
 
 `论文` 发在 arXiv、会议、期刊上的｜`规范` 约束他人的规范文本，协议规范、风险框架、监管文件、行业基线、API 政策｜`文档` 出品方自家的说明，开发者文档、官网说明页、产品页、定价页｜`清单` 第三方汇编的清单、时间线、评分表｜`报告` 有方法有数据的调研或评估出版物｜`文章` 单篇观点、公告、工程博客。
 
 **出品方类型**：8 选一，互斥。
 
-`学界`（69） ｜ `厂商`（124） ｜ `产学合作`（35） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（8） ｜ `个人`（17）
+`学界`（70） ｜ `厂商`（125） ｜ `产学合作`（35） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（8） ｜ `个人`（17）
 
 先看有没有混：同时含大学院所与公司归 `产学合作`，只含其一归 `学界` 或 `厂商`。标准化机构与协议项目归 `标准组织`，非营利组织与独立研究组织归 `社区与非营利`，个人署名或原文未署机构归 `个人`。
 
-**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，270 条里有 146 条是这样，同一条出现在两个区不是重复收录。
+**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，272 条里有 147 条是这样，同一条出现在两个区不是重复收录。
 
 - `界面与接入`（31 条）
 - `应用内部`（24 条）
-- `构造方式`（172 条）
+- `构造方式`（174 条）
 - `安全与攻防`（53 条）
-- `运行与问责`（91 条）
-- `协议与生态`（35 条）
+- `运行与问责`（92 条）
+- `协议与生态`（36 条）
 - `商业与组织`（22 条）
 
 `安全与攻防` 与 `运行与问责` 的分界：材料谈的是**怎么被攻破、怎么防住**（威胁、漏洞、越权、隔离、安全普查），还是**跑起来之后谁管、按什么规矩管、出事谁负责**（法规、风险框架、可观测、管控面、责任边界）。
@@ -383,8 +385,8 @@ rg '商业与组织' index.tsv
 | `authorization` | `身份与授权` | 31 |
 | `regulation` | `法规` | 5 |
 | `risk-framework` | `风险框架` | 10 |
-| `benchmark` | `基准评测` | 49 |
-| `empirical-study` | `实证测量` | 91 |
+| `benchmark` | `基准评测` | 50 |
+| `empirical-study` | `实证测量` | 93 |
 | `survey` | `综述` | 6 |
 | `curated-list` | `资源清单` | 5 |
 | `pricing` | `定价` | 4 |

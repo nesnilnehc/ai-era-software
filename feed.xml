@@ -22,6 +22,18 @@
       <category>运行与问责</category>
     </item>
     <item>
+      <title>[资料] When Failures Are Treated as Successes: A Contract-Guided Study of Agent Integrations</title>
+      <link>https://arxiv.org/abs/2612.10809</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:403ac968ebb2addf23d079c10f5bcf9571f0ae2f5d0a29f957e0319c25352ea1</guid>
+      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-07。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+比较五种开源框架实现的九条工具结果转换路径，对照原有失败路径、框架错误通道与成功调用。作者观察到，一处序列化修复可保留传输层错误，后续请求却仍标记成功；另一组 270 次受控运行中，有的继续决策相同，但内部连续错误计数不同。
+收录理由：区别于应用代码的异常处理回归，论文检查工具调用从协议进入框架再交给下游时是否仍被识别为失败，并通过逐步回查区分接口契约缺陷、依赖前提的情形及允许的框架策略差异。固定原仓公开转换对照、计数轨迹与校验入口；此处未重跑。</description>
+      <category>构造方式</category>
+      <category>协议与生态</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
       <title>[问题] 多仓库一起升级：哪些改动能合在一起审，哪些要逐仓看？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0004</link>
       <guid isPermaLink="false">urn:ai-era-software:question:Q-0004:6980c16f7042d9ecccd36822</guid>
@@ -48,13 +60,13 @@
       <category>协议与生态</category>
     </item>
     <item>
-      <title>[资料] ReviewBench-M: Evaluating Repository-Level Maintainability Agents from Real Code Reviews</title>
+      <title>[资料] GoodCodeBench: Evaluating Repository-Level Maintainability Agents from Real Code Reviews</title>
       <link>https://arxiv.org/abs/2612.07307</link>
       <guid isPermaLink="false">urn:ai-era-software:material:da39e077a2e1536b27a97560240cc5d0c9291c4f286f0134aba543cdc2d96950</guid>
       <pubDate>Fri, 04 Dec 2026 00:00:00 GMT</pubDate>
-      <description>原文首发日期：2026-12-04。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+      <description>原文首发日期：2026-12-04。原文最后更新：2026-12-07。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 把 91 个仓库中 100 项真实评审意见变成修改任务，起始代码的测试已经通过。先核构建、改动范围与测试执行，再由三个模型分别判断补丁是否响应原评审意见、保留行为并改善结构；另记录静态结构指标。论文的 1,300 次尝试中，1,171 次通过第一关。
-收录理由：与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。原仓现名 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。</description>
+收录理由：与判断评审模型能否找到已知问题、或统计补丁是否可合并不同，这套任务要求智能体落实具体维护性意见，并区分回归检查和意见落实。论文 v1 原名 ReviewBench-M，v2 与作者仓使用 GoodCodeBench，可核任务清单、镜像摘要和评分代码；公开默认评分不提供人类参考补丁，不等同于论文的参考引导评分，评委一致也不是维护者验收。</description>
       <category>构造方式</category>
     </item>
     <item>
@@ -119,6 +131,16 @@ Compose 将迁移目标、限制与验证要求固定为本轮契约，交由编
       <description>原文首发日期：2026-12-02。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 将不完整、歧义或相互矛盾的描述加到编程题中，让助手先向模拟用户询问，再提交实现。评测分别衡量实现正确性和澄清效率，环境可限制提问或运行次数。论文另描述用于比赛的 206 道私有任务及 1,414 个描述变体。
 收录理由：相较在模拟团队或客户交付中把澄清与补丁结果一并考核的材料，该工具包单独设置缺陷类型、提问预算与澄清评分，并提供公开开发集和基线入口；模拟回答不等于真实用户反馈。作者将原私有留出集发布于公开仓库，固定版本文件首尾记录可核，未全量核对或重跑评测。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It</title>
+      <link>https://arxiv.org/abs/2612.04613</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:d90fd3189dc813a73d8478cf982ac63210e363627a8bd07e011ac37b9cdc07bb</guid>
+      <pubDate>Wed, 02 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-02。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+在同一编码智能体执行框架中，用 14 个模型比较 500 项 SWE-bench Verified 任务在有无额外改动限制时的补丁。作者按人类参考补丁计算的平均改动规模比下降约 40%，排除测试文件后下降约 14%；总体任务解决率差异未达显著，个别模型结果方向不同。
+收录理由：相较生成后逐块删除并重跑测试，此研究把少做未要求改动写入实现前的指令，并对照测试文件、其他文件及任务解决结果。原文提供提示、各模型表格和反复运行的变动范围；单一参考补丁不是最小正确解，规模指标也不等于实际审查工时。</description>
       <category>构造方式</category>
     </item>
     <item>
