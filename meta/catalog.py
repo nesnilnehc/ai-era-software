@@ -102,6 +102,12 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-08", "-", "Coding Agents (Don't) Adhere to Process Requirements",
+     "University of Alberta; Microsoft; GitHub; Stony Brook University; Amii (Zipeng Ling et al.)",
+     "论文", "产学合作", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.12229", None,
+     "作者从 51 份指令材料中提取 771 条流程要求，再从框架和任务指令选出的 16 条规则中评估 14 条强制规则，用四个模型在同一 mini-SWE-agent 框架上执行 100 项 SWE-bench Pro 任务。模型评审读取执行轨迹；原始规则下，作者报告平均遵守率为 38.4% 至 52.5%，未触发规则条件也计为遵守。",
+     "与检查最终补丁或评估维护性不同，论文对照原始、删除及反转后的指令，检查智能体在执行时是否做了指定步骤、顺序是否正确。可核论文的样本、规则与判分边界；这不是全部 771 条规则的执行结果，本仓未独立重跑。"),
     ("2026-12-07", "-", "When Failures Are Treated as Successes: A Contract-Guided Study of Agent Integrations",
      "Tongji University (Tairan Dan)",
      "论文", "学界", ["构造方式", "协议与生态", "运行与问责"], ["empirical-study"],

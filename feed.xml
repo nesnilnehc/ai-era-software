@@ -7,7 +7,18 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Mon, 07 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[资料] Coding Agents (Don't) Adhere to Process Requirements</title>
+      <link>https://arxiv.org/abs/2612.12229</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:ca8580b2f4a573626f98323e13a91fcc6a7de3ea74a502eabfc5a5e488db9da7</guid>
+      <pubDate>Tue, 08 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-08。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+作者从 51 份指令材料中提取 771 条流程要求，再从框架和任务指令选出的 16 条规则中评估 14 条强制规则，用四个模型在同一 mini-SWE-agent 框架上执行 100 项 SWE-bench Pro 任务。模型评审读取执行轨迹；原始规则下，作者报告平均遵守率为 38.4% 至 52.5%，未触发规则条件也计为遵守。
+收录理由：与检查最终补丁或评估维护性不同，论文对照原始、删除及反转后的指令，检查智能体在执行时是否做了指定步骤、顺序是否正确。可核论文的样本、规则与判分边界；这不是全部 771 条规则的执行结果，本仓未独立重跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] AI 任务已取消，谁来确认临时环境真的关了？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0005</link>
