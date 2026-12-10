@@ -841,6 +841,106 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0006",
+      "title": "两种 AI 工具调用方式，怎样比较完成同样任务的费用？",
+      "basis": "作者用两套任务比较程序化工具调用和原生调用，发现不区分缓存的 token 估算可改变费用差的方向，只看尝试费用也会漏掉失败次数。这提示团队可能选错默认调用方式；不代表任何一种总是更省。",
+      "sources": [
+        {
+          "id": "cost-paper",
+          "title": "论文 §5、§7、§10：缓存、成功任务口径与核对清单",
+          "url": "https://arxiv.org/html/2612.15434v1#S10",
+          "checked": "2026-12-11",
+          "evidence": "读了缓存口径、任务成功率和测量清单；同一比较须考虑服务商缓存计费、执行顺序及独立验收。作者的数据不是本项目试验。"
+        },
+        {
+          "id": "cost-artifact",
+          "title": "作者原仓固定版本的归档清单",
+          "url": "https://github.com/Max6617/agent-cost-pitfalls/blob/87f89a5ea15ca00e5323c9f7d5bb454a0b82e28d/artifact/MANIFEST.json",
+          "checked": "2026-12-11",
+          "evidence": "以 Python 独立核对清单列出的 126 个文件长度和摘要，相符；没有重新运行模型或重算作者统计。"
+        }
+      ],
+      "value": "示意：工程团队要决定同一个编程助手的默认调用方式。两种方式做同一组导出任务，交给独立测试核对导出的记录。比较按估算初筛和用实际计费加验收来选，看看少花的钱会不会被失败和重试抵消。",
+      "known": "论文的两套任务没有重现同一节省结果；不拆缓存的估算会在部分模型上改变费用排序。",
+      "unknown": "团队自己的任务、缓存配置和失败重试是否会改变排序，两种做法各要花多少采样成本。",
+      "next_step": "用同一组示意任务、同一模型和固定验收测试交叉调整先后顺序，分别记估算费用、实际计费、通过数及重试。若任一方没有通过任务，只报失败及总费用，不计算每个通过任务的成本。先观察选出的默认方式是否一致；这不是对生产的自动切换。",
+      "status": "待研究",
+      "updated": "2026-12-11",
+      "history": [
+        {
+          "date": "2026-12-11",
+          "reason": "从两套任务的缓存计费和质量口径差异提出选型问题；新增可复用的费用核算标签。"
+        }
+      ],
+      "merged_into": null,
+      "kind": "决策型",
+      "topics": [
+        "构造方式",
+        "运行与问责"
+      ],
+      "tags": [
+        "cost-accounting"
+      ],
+      "basis_refs": [
+        "cost-paper",
+        "cost-artifact"
+      ],
+      "known_refs": [
+        "cost-paper"
+      ],
+      "next_step_refs": [
+        "cost-paper",
+        "cost-artifact"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2026-12-11",
+          "result": "核对论文计价、验收口径及固定归档清单；未开展本项目示意任务对照。",
+          "source_refs": [
+            "cost-paper",
+            "cost-artifact"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "先按用量和公开价目初筛，验收不通过的方式不设为默认",
+          "basis": "待评估做法：工程师在已有试验记录上按同一价格表估算，交给独立测试核对导出结果；若缓存用量缺项，不把估算排名当最终结论。",
+          "evidence_needed": "估价排名是否与可归属的实际账单一致，并检查两种方式通过数和缓存记录是否相当。",
+          "conditions": "仅小范围初筛，且有可比用量和固定验收条件。",
+          "cost": "接入少，但会漏掉缺失计费项或失败重试差异。",
+          "basis_refs": [
+            "cost-paper"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "cost-paper",
+            "cost-artifact"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "用实际计费和独立验收结果选默认，失败和重试也计入总费用",
+          "basis": "待评估做法：工程师采集各次服务商计费与执行顺序；由同一套独立测试判定是否完成。找不到缓存账目或成功样本时先不改默认。",
+          "evidence_needed": "按每个通过任务的费用比较，在交换运行顺序后仍能看到同方向差异，且通过率未劣化。",
+          "conditions": "能取到可归属的计费记录，并用同一独立验收。",
+          "cost": "需要额外试跑和对账，难以取得计费明细时不能执行。",
+          "basis_refs": [
+            "cost-paper"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "cost-paper",
+            "cost-artifact"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {
@@ -848,7 +948,8 @@
     "merge-gate": "合并门禁",
     "retry-evidence": "重试证据",
     "skill-source-resolution": "技能来源核对",
-    "resource-cleanup": "资源回收"
+    "resource-cleanup": "资源回收",
+    "cost-accounting": "费用核算"
   },
   "topic_vocabulary": [
     "界面与接入",

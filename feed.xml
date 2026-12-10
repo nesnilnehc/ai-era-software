@@ -7,7 +7,42 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 08 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 两种 AI 工具调用方式，怎样比较完成同样任务的费用？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0006</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0006:c4d08f2daeba5b65e88e1b1c</guid>
+      <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-11（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：工程团队要决定同一个编程助手的默认调用方式。两种方式做同一组导出任务，交给独立测试核对导出的记录。比较按估算初筛和用实际计费加验收来选，看看少花的钱会不会被失败和重试抵消。
+已知：论文的两套任务没有重现同一节省结果；不拆缓存的估算会在部分模型上改变费用排序。
+未知：团队自己的任务、缓存配置和失败重试是否会改变排序，两种做法各要花多少采样成本。
+候选：A 先按用量和公开价目初筛，验收不通过的方式不设为默认；B 用实际计费和独立验收结果选默认，失败和重试也计入总费用</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode</title>
+      <link>https://arxiv.org/abs/2612.15434</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:fb5b5f31f97e28498a0c5ac73ed684bb7acf58da0d3731ed1e48e6efb39a573c</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-09。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+比较六种模型在程序化工具调用和原生工具调用下的费用，跨两套任务记录供应商用量、缓存和执行顺序。按未区分缓存的 token 定价时，六个模型中有三个的费用差方向反转。第二套任务中，两种模型的程序化调用单任务费用较低，第一套任务不呈现这两个降幅。
+收录理由：区别于按改动质量估算 token 用量，论文给出在相同任务和不同调用机制下核对缓存计费、执行顺序及每个成功任务费用的流程。固定原仓提供归档运行记录与分析结果，可对照清单校验；归档一致不等于重跑模型，也不代表某调用方式普遍省钱。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Which Rules Govern Which Actions: Specification Modeling of Agent Skills</title>
+      <link>https://arxiv.org/abs/2612.14628</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:589d7a3f53221f45514e25a9a5443dc4cc28f544eeb4ce69a8561f3eba766b0e</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-09。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+用静态分析、模型提议和人工复核，把技能声明、外部动作及每条声明对每个动作的适用条件关联到代码或指令证据。作者在 20 个技能包上比较按原文直接回答与按复核后的模型回答；指标是回答准确性，不是智能体实际遵守率。
+收录理由：与在运行轨迹上检查流程要求不同，Remit 在运行前明确哪条声明约束哪项动作，并保留无法判定的关系。作者原仓可检查关系提议、分轮复核及评测入口；参考标注和运行记录未随仓公开，静态结果不等于平台强制执行。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[资料] Coding Agents (Don't) Adhere to Process Requirements</title>
       <link>https://arxiv.org/abs/2612.12229</link>

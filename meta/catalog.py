@@ -102,6 +102,17 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-09", "-", "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
+     "Max Reischl; Alexander Feurer (Independent Researchers)", "论文", "个人", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.15434", None,
+     "比较六种模型在程序化工具调用和原生工具调用下的费用，跨两套任务记录供应商用量、缓存和执行顺序。按未区分缓存的 token 定价时，六个模型中有三个的费用差方向反转。第二套任务中，两种模型的程序化调用单任务费用较低，第一套任务不呈现这两个降幅。",
+     "区别于按改动质量估算 token 用量，论文给出在相同任务和不同调用机制下核对缓存计费、执行顺序及每个成功任务费用的流程。固定原仓提供归档运行记录与分析结果，可对照清单校验；归档一致不等于重跑模型，也不代表某调用方式普遍省钱。"),
+    ("2026-12-09", "-", "Which Rules Govern Which Actions: Specification Modeling of Agent Skills",
+     "National University of Singapore; Huazhong University of Science and Technology; Peking University (Xiaokun Luan et al.)",
+     "论文", "学界", ["构造方式", "运行与问责"], ["skills", "authorization", "empirical-study"],
+     "https://arxiv.org/abs/2612.14628", None,
+     "用静态分析、模型提议和人工复核，把技能声明、外部动作及每条声明对每个动作的适用条件关联到代码或指令证据。作者在 20 个技能包上比较按原文直接回答与按复核后的模型回答；指标是回答准确性，不是智能体实际遵守率。",
+     "与在运行轨迹上检查流程要求不同，Remit 在运行前明确哪条声明约束哪项动作，并保留无法判定的关系。作者原仓可检查关系提议、分轮复核及评测入口；参考标注和运行记录未随仓公开，静态结果不等于平台强制执行。"),
     ("2026-12-08", "-", "Coding Agents (Don't) Adhere to Process Requirements",
      "University of Alberta; Microsoft; GitHub; Stony Brook University; Amii (Zipeng Ling et al.)",
      "论文", "产学合作", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
