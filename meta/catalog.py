@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-10", "-", "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
+     "Università della Svizzera italiana (Jinhan Kim; Paolo Tonella)", "论文", "学界", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.16085", None,
+     "SpecMut 对自然语言规格的单条要求做小幅反向改写，重新生成代码，再用同一套测试记录哪些改写能被发现。207 项基准任务中，按论文口径，平均 92.0% 的测试对至少一种被检出的改写敏感，但只有 39.4% 的规格条款有此类证据；未检出的原因也可能是生成器没有落实改写。",
+     "与评估生成代码是否通过固定测试不同，论文用规格条款与测试的对应矩阵反查验收盲区，并将生成器未实现改写与测试漏检分开。作者原仓公开规则、提示词与汇总结果；未独立重跑，覆盖率不是一般项目的测试通过率。"),
+    ("2026-12-10", "-", "UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding",
+     "Microsoft; Indiana University (Alexandra Savelieva et al.)", "论文", "产学合作", ["构造方式", "商业与组织"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.16094", None,
+     "框架用可执行测试确认工作里程碑，记录开发者协调多个编码会话时的活动，再与自报的可持续并行量比较。24 人的短时实验分别报告总得分、完成任务数和单任务进展深度；同样的总分可以来自不同类型的任务进展。",
+     "与只测独立智能体解决率不同，论文给出测量同一开发者并行协调、核验输出的实验方法。论文同时说明各组可得最高分不同和固定热身顺序，不据此设团队通用并行上限。"),
     ("2026-12-09", "-", "Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode",
      "Max Reischl; Alexander Feurer (Independent Researchers)", "论文", "个人", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.15434", None,

@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:1dc368599486045611105e26</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-12（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。
+未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。
+候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <category>构造方式</category>
+    </item>
     <item>
       <title>[问题] 两种 AI 工具调用方式，怎样比较完成同样任务的费用？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0006</link>
@@ -20,6 +32,27 @@
 候选：A 先按用量和公开价目初筛，验收不通过的方式不设为默认；B 用实际计费和独立验收结果选默认，失败和重试也计入总费用</description>
       <category>构造方式</category>
       <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] UNAGI: An Operational Framework for Measuring Developer Performance in Agentic Coding</title>
+      <link>https://arxiv.org/abs/2612.16094</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:c054f23c27b621ddd959ac9ea637e26978982382e5583cc67b08e7f5dbaf55c9</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-10。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+框架用可执行测试确认工作里程碑，记录开发者协调多个编码会话时的活动，再与自报的可持续并行量比较。24 人的短时实验分别报告总得分、完成任务数和单任务进展深度；同样的总分可以来自不同类型的任务进展。
+收录理由：与只测独立智能体解决率不同，论文给出测量同一开发者并行协调、核验输出的实验方法。论文同时说明各组可得最高分不同和固定热身顺序，不据此设团队通用并行上限。</description>
+      <category>构造方式</category>
+      <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[资料] Rethinking Mutation Testing When the Natural Language Specification Is the Program</title>
+      <link>https://arxiv.org/abs/2612.16085</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:7b85bb943f71b584807b8a1a99fdf660c30dee698e23c5c37501f080390e56de</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-10。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+SpecMut 对自然语言规格的单条要求做小幅反向改写，重新生成代码，再用同一套测试记录哪些改写能被发现。207 项基准任务中，按论文口径，平均 92.0% 的测试对至少一种被检出的改写敏感，但只有 39.4% 的规格条款有此类证据；未检出的原因也可能是生成器没有落实改写。
+收录理由：与评估生成代码是否通过固定测试不同，论文用规格条款与测试的对应矩阵反查验收盲区，并将生成器未实现改写与测试漏检分开。作者原仓公开规则、提示词与汇总结果；未独立重跑，覆盖率不是一般项目的测试通过率。</description>
+      <category>构造方式</category>
     </item>
     <item>
       <title>[资料] Six Pitfalls in Measuring the Cost of Coding Agents: Evidence from a Cross-provider Study of Code Mode</title>
