@@ -953,18 +953,29 @@
           "url": "https://arxiv.org/html/2612.16085v1",
           "checked": "2026-12-12",
           "evidence": "核读条款矩阵和未检出诊断。未检出既可能是测试没覆盖，也可能是生成器没有把改错的要求写进实现。"
+        },
+        {
+          "id": "aws-spec-validator",
+          "title": "AWS：断言差异检查与 Prime Video 案例",
+          "url": "https://aws.amazon.com/blogs/migration-and-modernization/agentic-validation-for-specification-driven-development-with-a-production-case-study/",
+          "checked": "2026-12-13",
+          "evidence": "核读第 5 步、案例和局限。返回 400 的规格派生测试因拒绝理由错误而失败。改写规格后比较生成的断言，只检验断言是否改变。"
         }
       ],
       "value": "示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。",
-      "known": "论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。",
+      "known": "论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。",
       "unknown": "在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。",
       "next_step": "在隔离示例保留正常和缺月份两条规则，先让测试人员核对每条用例的预期，再准备一版只违反缺月份规则的实现。先独立确认错误实现确实违反该规则，再看旧测试和新增测试是否分别拦住。记录新增发现及耗时，不用这一次比较替代正式验收。",
       "status": "待研究",
-      "updated": "2026-12-12",
+      "updated": "2026-12-13",
       "history": [
         {
           "date": "2026-12-12",
           "reason": "从规格变异研究新增条款级验收问题，复用人工复核标签，并新增可复用的规格覆盖标签。"
+        },
+        {
+          "date": "2026-12-13",
+          "reason": "补充一个状态码正确但业务理由出错的原始案例，区分改写后对照断言与实际跑错版。"
         }
       ],
       "merged_into": null,
@@ -980,7 +991,8 @@
         "specmut"
       ],
       "known_refs": [
-        "specmut"
+        "specmut",
+        "aws-spec-validator"
       ],
       "next_step_refs": [
         "specmut"
@@ -992,6 +1004,14 @@
           "result": "核对论文的条款级指标和未检出诊断边界；未运行本条示意试验。",
           "source_refs": [
             "specmut"
+          ]
+        },
+        {
+          "id": "V-002",
+          "date": "2026-12-13",
+          "result": "核对原文实际执行结果与断言差异的证据边界。案例仅支持对照具体拒绝原因，不是 A/B 对比，也未重跑。",
+          "source_refs": [
+            "aws-spec-validator"
           ]
         }
       ],
@@ -1006,7 +1026,9 @@
           "basis_refs": [
             "specmut"
           ],
-          "evidence_refs": [],
+          "evidence_refs": [
+            "aws-spec-validator"
+          ],
           "counter_refs": [],
           "target_refs": [
             "specmut"

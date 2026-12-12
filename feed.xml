@@ -7,15 +7,15 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sat, 12 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sun, 13 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:1dc368599486045611105e26</guid>
-      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-12（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:107bd7047980a24fe323884b</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-13（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
 研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
-已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。
 未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。
 候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
       <category>构造方式</category>
@@ -45,6 +45,16 @@
       <category>商业与组织</category>
     </item>
     <item>
+      <title>[资料] Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation</title>
+      <link>https://arxiv.org/abs/2612.17115</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:9ae57a961bc3becba42c4f4d1f9808726f503a2b3127cecea1032dd569ec03ef</guid>
+      <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-10。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+ICSE 2027 澄清竞赛报告比较同一参赛方案的不同版本：先让模拟用户在候选行为中选择，或把草稿打算怎么做及可用的输入输出示例说给用户，邀请纠正。作者同时改变了编码指令等条件；在至少三条要求被隐藏的 121 个验证任务中，赛事运行通过了 44 个。
+收录理由：相较目录中已有竞赛基准，材料增加了一个参赛方案的提问方式、失败样例和版本记录，具体说明多个草稿一致时怎样暴露共同假设。作者固定仓库可核参赛代码、配对记录和分析脚本；模拟用户及混合改动不支持把分数差全部归给复述。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
       <title>[资料] Rethinking Mutation Testing When the Natural Language Specification Is the Program</title>
       <link>https://arxiv.org/abs/2612.16085</link>
       <guid isPermaLink="false">urn:ai-era-software:material:7b85bb943f71b584807b8a1a99fdf660c30dee698e23c5c37501f080390e56de</guid>
@@ -64,6 +74,17 @@ SpecMut 对自然语言规格的单条要求做小幅反向改写，重新生成
 收录理由：区别于按改动质量估算 token 用量，论文给出在相同任务和不同调用机制下核对缓存计费、执行顺序及每个成功任务费用的流程。固定原仓提供归档运行记录与分析结果，可对照清单校验；归档一致不等于重跑模型，也不代表某调用方式普遍省钱。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market</title>
+      <link>https://arxiv.org/abs/2612.15607</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:c2eea9c98cf670dc8e08879a7453dc479a03d899c8f6c2507665875c54c9ea4c</guid>
+      <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-09。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+报告伦敦特种保险经纪平台团队从按冲刺估算改为持续拉取工作。业务人员在独立仓库做可抛弃原型，智能体同步记录行为、例外和验收条件，再把行为规格转为可追溯的产品待办；原型代码不进入交付。作者同时描述类型、测试和按风险分层复核。
+收录理由：相较模拟研发组织的基准及个人编码效率研究，本文提供实际项目中隔离原型、转交规格而非代码、以及拉取交付的做法。时间与成本是参与者回顾单个项目所得，基线为原计划、多个因素同时变化，内部配置与代码未公开，不构成因果比较。</description>
+      <category>构造方式</category>
+      <category>商业与组织</category>
     </item>
     <item>
       <title>[资料] Which Rules Govern Which Actions: Specification Modeling of Agent Skills</title>

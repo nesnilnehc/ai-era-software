@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-10", "-", "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
+     "William & Mary (Md Zahidul Haque; Saima Afrin; Antonio Mastropaolo)", "论文", "学界", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.17115", None,
+     "ICSE 2027 澄清竞赛报告比较同一参赛方案的不同版本：先让模拟用户在候选行为中选择，或把草稿打算怎么做及可用的输入输出示例说给用户，邀请纠正。作者同时改变了编码指令等条件；在至少三条要求被隐藏的 121 个验证任务中，赛事运行通过了 44 个。",
+     "相较目录中已有竞赛基准，材料增加了一个参赛方案的提问方式、失败样例和版本记录，具体说明多个草稿一致时怎样暴露共同假设。作者固定仓库可核参赛代码、配对记录和分析脚本；模拟用户及混合改动不支持把分数差全部归给复述。"),
+    ("2026-12-09", "-", "Rebuilding an Enterprise Software Development Lifecycle Around Coding Agents: An Industrial Experience Report from the London Specialty Insurance Market",
+     "Marsh (Remo H. Jansen; Sarah Kellerman; Barry Owens; Anthony Siggers; Kiara McFadden)", "论文", "厂商", ["构造方式", "商业与组织"], ["orchestration", "empirical-study"],
+     "https://arxiv.org/abs/2612.15607", None,
+     "报告伦敦特种保险经纪平台团队从按冲刺估算改为持续拉取工作。业务人员在独立仓库做可抛弃原型，智能体同步记录行为、例外和验收条件，再把行为规格转为可追溯的产品待办；原型代码不进入交付。作者同时描述类型、测试和按风险分层复核。",
+     "相较模拟研发组织的基准及个人编码效率研究，本文提供实际项目中隔离原型、转交规格而非代码、以及拉取交付的做法。时间与成本是参与者回顾单个项目所得，基线为原计划、多个因素同时变化，内部配置与代码未公开，不构成因果比较。"),
     ("2026-12-10", "-", "Rethinking Mutation Testing When the Natural Language Specification Is the Program",
      "Università della Svizzera italiana (Jinhan Kim; Paolo Tonella)", "论文", "学界", ["构造方式"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.16085", None,
