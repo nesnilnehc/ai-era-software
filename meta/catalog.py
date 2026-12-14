@@ -102,6 +102,11 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-09", "-", "Scaling Engineering Judgment at Roblox: Building Safe Autonomy into AI Code Review",
+     "Roblox (Kushan Mehta; Andrew Swerdlow; Sepideh Setayeshfar; David Rahn)", "论文", "厂商", ["构造方式", "运行与问责"], ["risk-framework", "authorization", "observability"],
+     "https://arxiv.org/abs/2612.17494", None,
+     "Roblox 报告其代码评审平台如何按仓库和改动路径匹配团队标准，并用确认有缺陷及无需提醒的历史合并请求做离线评测。已选择启用的仓库把代码正确性和改动的影响范围、严重性、可恢复性分开判断；自动合并还须满足适用范围、所需测试和分支保护，否则转人工复核。",
+     "该工业报告将评审结论与合并权限分开，给出团队规则、检查和风险阈值如何在同一流程生效。数字是 Roblox 对自身仓库的报告，历史样本及完整策略未公开，不构成独立效果验证。"),
     ("2026-12-10", "-", "Does One Question Suffice? Single-Turn Clarification for Underspecified Code Generation",
      "William & Mary (Md Zahidul Haque; Saima Afrin; Antonio Mastropaolo)", "论文", "学界", ["构造方式"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.17115", None,
