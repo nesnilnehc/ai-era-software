@@ -34,6 +34,16 @@
       <category>构造方式</category>
     </item>
     <item>
+      <title>[资料] Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories</title>
+      <link>https://arxiv.org/abs/2612.22849</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:35359d7ba9545cf7bbc47bf0db303550ab97990d0a77f9f990c0257aa534aa01</guid>
+      <pubDate>Mon, 14 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-14。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究以两套 SWE-bench 的实际测试为判据，只检查评分器已经选中的编码尝试。预注册分析检验：在已有选择器评分的基础上，多个独立复查模型的评分分歧能否进一步识别未通过测试的尝试。两套基准均未检出增益，区间也未排除有用增益；单个较强评审模型的事后分析与预注册结果分开报告。
+收录理由：该研究将编码智能体的多次尝试、选优与独立复查拆开，在被选中、实际会交付的尝试上检验一个具体复查信号，而不是只比较模型评分或用全部备选样本代替。作者原仓公开预注册与部分数据和脚本；结果不等于不同模型的独立验收无效。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
       <title>[问题] 两种 AI 工具调用方式，怎样比较完成同样任务的费用？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0006</link>
       <guid isPermaLink="false">urn:ai-era-software:question:Q-0006:c4d08f2daeba5b65e88e1b1c</guid>

@@ -102,6 +102,11 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-14", "-", "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
+     "Algoverse AI Research (Joseph Morante)", "论文", "社区与非营利", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.22849", None,
+     "研究以两套 SWE-bench 的实际测试为判据，只检查评分器已经选中的编码尝试。预注册分析检验：在已有选择器评分的基础上，多个独立复查模型的评分分歧能否进一步识别未通过测试的尝试。两套基准均未检出增益，区间也未排除有用增益；单个较强评审模型的事后分析与预注册结果分开报告。",
+     "该研究将编码智能体的多次尝试、选优与独立复查拆开，在被选中、实际会交付的尝试上检验一个具体复查信号，而不是只比较模型评分或用全部备选样本代替。作者原仓公开预注册与部分数据和脚本；结果不等于不同模型的独立验收无效。"),
     ("2026-12-09", "-", "Scaling Engineering Judgment at Roblox: Building Safe Autonomy into AI Code Review",
      "Roblox (Kushan Mehta; Andrew Swerdlow; Sepideh Setayeshfar; David Rahn)", "论文", "厂商", ["构造方式", "运行与问责"], ["risk-framework", "authorization", "observability"],
      "https://arxiv.org/abs/2612.17494", None,
