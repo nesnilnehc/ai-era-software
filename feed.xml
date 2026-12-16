@@ -22,6 +22,16 @@
       <category>运行与问责</category>
     </item>
     <item>
+      <title>[资料] Object-Grounded Evidence Access for LLM-Based Microservice Diagnosis</title>
+      <link>https://arxiv.org/abs/2612.24256</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:d645052d0f4c90a2c33bb545120dcd8af4330869bc80b9580d84194b61c9bbd1</guid>
+      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-15。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究比较三种只读诊断接口：直接查遥测数据、按运行对象取证、以及在按对象取证的基础上显式导航拓扑。在同一应用的 91 个注入故障中，完整 MModel 条件比直接查询使用更少的工具调用和输入 token，但故障传播边的 F1 更低；完整条件合并了两个软件修订版的记录。
+收录理由：相较只记录查对根因的评估，论文把诊断工具的取证入口作为对照变量，分别度量得到正确诊断的调查代价和传播链解释的完整度，并给出对象与日志、指标、链路的数据绑定设计。结论限于作者的受控实验，未公开逐个事件的快照、轨迹和评分复现包。</description>
+      <category>运行与问责</category>
+    </item>
+    <item>
       <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
       <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:3b945cbf351bea6e28ac6afe</guid>

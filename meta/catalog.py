@@ -102,6 +102,11 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-15", "-", "Object-Grounded Evidence Access for LLM-Based Microservice Diagnosis",
+     "China Mobile Jiutian Artificial Intelligence Technology (Beijing) Co., Ltd. (Chao Li et al.)", "论文", "厂商", ["运行与问责"], ["observability", "benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.24256", None,
+     "研究比较三种只读诊断接口：直接查遥测数据、按运行对象取证、以及在按对象取证的基础上显式导航拓扑。在同一应用的 91 个注入故障中，完整 MModel 条件比直接查询使用更少的工具调用和输入 token，但故障传播边的 F1 更低；完整条件合并了两个软件修订版的记录。",
+     "相较只记录查对根因的评估，论文把诊断工具的取证入口作为对照变量，分别度量得到正确诊断的调查代价和传播链解释的完整度，并给出对象与日志、指标、链路的数据绑定设计。结论限于作者的受控实验，未公开逐个事件的快照、轨迹和评分复现包。"),
     ("2026-12-14", "-", "Auditing the Winner: An Upper Bound on What Critic Disagreement Adds Beyond the Selector on SWE-Agent Trajectories",
      "Algoverse AI Research (Joseph Morante)", "论文", "社区与非营利", ["构造方式"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.22849", None,
