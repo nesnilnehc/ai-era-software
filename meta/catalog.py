@@ -102,6 +102,11 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-16", "-", "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
+     "Uber (Uday Kiran Medisetty et al.)", "文章", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://www.uber.com/us/en/blog/uber-swe-benchmark/", None,
+     "Uber 从三个内部单体代码库的已合并拉取请求构建 1,075 项任务。它固定基线提交和工具链，先验证原请求新增的测试能在修复前失败，再用隐藏测试、既有测试和改动范围检查评估智能体补丁；通过后另计代码质量，并同时报告任务成本。",
+     "相较公开编码基准和单项调用计费研究，原文给出如何把企业内部已合并变更拆成可评分任务，并分开记录通过率、通过后的质量和每项任务成本。原始任务未公开；部分成本由公开标价与用量估算，结果不代表其他仓库或实际账单。"),
     ("2026-12-15", "-", "Object-Grounded Evidence Access for LLM-Based Microservice Diagnosis",
      "China Mobile Jiutian Artificial Intelligence Technology (Beijing) Co., Ltd. (Chao Li et al.)", "论文", "厂商", ["运行与问责"], ["observability", "benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.24256", None,
