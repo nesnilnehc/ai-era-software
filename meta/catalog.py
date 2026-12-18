@@ -102,6 +102,12 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-15", "-", "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
+     "Tsinghua University; University of Illinois Urbana-Champaign; Nanyang Technological University; Hong Kong University of Science and Technology; Peking University; Einsia.AI (Xiangyang Wang et al.)",
+     "论文", "产学合作", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.23840", None,
+     "研究让智能体只拿到 Linux 桌面应用和对应手册，在六小时内自行设计并执行测试；以 110 个应用中的 2,312 个参考缺陷计分，最佳配置检出 13.06%。另在 12 个应用的 24 个目标缺陷上，比较不提示、只提示功能区、以及给出触发情境而不提供预期结果三种条件。",
+     "不同于给定修复任务后用隐藏测试判分，该设计测量智能体能否从用户界面自行构造测试情境，并将自主探索与给定情境后的执行、判断分开。得分只衡量命中参考缺陷，不衡量所有新缺陷或业务验收覆盖率。"),
     ("2026-12-16", "-", "Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests",
      "Uber (Uday Kiran Medisetty et al.)", "文章", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
      "https://www.uber.com/us/en/blog/uber-swe-benchmark/", None,
