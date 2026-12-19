@@ -7,7 +7,17 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 16 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 17 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[资料] The BESSER method: a Low-Code Workflow for Reliable Agentic Development</title>
+      <link>https://arxiv.org/abs/2612.29338</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:c475f28ac141fc53234145821ae4af701f0cf835914954e64bd9857384133365</guid>
+      <pubDate>Thu, 17 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-17。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+先让智能体把自然语言需求转为可审阅的模型和生成请求，再按生成器的能力清单识别缺口：由确定性生成器产出基础代码，编码智能体只补未覆盖的部分。作者在 BESSER 上实现核心流程，报告 10 个应用的代码行数中有 68% 来自生成器且未被智能体改动。该比例不是需求覆盖率，也不计建模和审阅成本。
+收录理由：相较把规格交给智能体实现再验收的流程，论文给出按能力清单拆分生成职责的具体机制，并区分已实现的初次生成与拟议的增量再生成、重复缺口回写生成器流程。原文和项目代码可核读；未独立复跑十个应用。</description>
+      <category>构造方式</category>
+    </item>
     <item>
       <title>[资料] Uber SWE Benchmark: Scoring Coding Agents on Our Own Merged Pull Requests</title>
       <link>https://www.uber.com/us/en/blog/uber-swe-benchmark/</link>

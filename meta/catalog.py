@@ -102,6 +102,12 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-17", "-", "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
+     "Luxembourg Institute of Science and Technology; University of Luxembourg (Iván Alfonso, Jordi Cabot, Renaud Pawlak, Armen Sulejmani)",
+     "论文", "学界", ["构造方式"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.29338",
+     None, "先让智能体把自然语言需求转为可审阅的模型和生成请求，再按生成器的能力清单识别缺口：由确定性生成器产出基础代码，编码智能体只补未覆盖的部分。作者在 BESSER 上实现核心流程，报告 10 个应用的代码行数中有 68% 来自生成器且未被智能体改动。该比例不是需求覆盖率，也不计建模和审阅成本。",
+     "相较把规格交给智能体实现再验收的流程，论文给出按能力清单拆分生成职责的具体机制，并区分已实现的初次生成与拟议的增量再生成、重复缺口回写生成器流程。原文和项目代码可核读；未独立复跑十个应用。"),
     ("2026-12-15", "-", "SWE-sweep-GUI: Long-Horizon GUI Software Testing for Coding Agents",
      "Tsinghua University; University of Illinois Urbana-Champaign; Nanyang Technological University; Hong Kong University of Science and Technology; Peking University; Einsia.AI (Xiangyang Wang et al.)",
      "论文", "产学合作", ["构造方式"], ["benchmark", "empirical-study"],
