@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-17", "-", "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
+     "EnergiX AI (Jianhe Li)", "论文", "厂商", ["构造方式", "运行与问责"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.27948", None,
+     "研究用两个预注册实验分别检查智能体是否遵守事后新增的规则、规则能否迁移到预先留出的任务，以及判定是否可靠。筛选后纳入主要比较的原任务在加规则后违规减少，但留出任务未改善；两次比较均未建立预注册的主要假设。",
+     "材料把补丁测试、执行过程是否合规及评判依据分开，并用留出任务检验复盘后写入的规则是否只能防住原案例。主要比较限于同一项目、规则和任务对，伴随仓库尚无复跑代码。"),
+    ("2026-12-16", "-", "When Skill Libraries Help Coding Agents: Lessons for Practice",
+     "Huawei Canada; Queen’s University (Kishanthan Thangarajah; Boyuan Chen; Ahmed E. Hassan)", "论文", "产学合作", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.26833", None,
+     "研究将技能库效果拆成三项：是否找到相关技能、是否按技能执行、验证是否覆盖任务要求。54 种设置中 9 种的任务解决率显著提高；扩展 Superpowers 验证范围的版本在 283 项 SWE-bench Pro 任务中比原版高 11.3 个百分点，工具调用中位数从 65 增至 124。",
+     "相比只比较是否安装技能库，论文分别记录查找、遵循与验证范围的不足，并用定向修改比较行为、结果和执行开销。增益限于所测设置，不能分离所有共同变化，也不是实际团队的收益。"),
     ("2026-12-17", "-", "The BESSER method: a Low-Code Workflow for Reliable Agentic Development",
      "Luxembourg Institute of Science and Technology; University of Luxembourg (Iván Alfonso, Jordi Cabot, Renaud Pawlak, Armen Sulejmani)",
      "论文", "学界", ["构造方式"], ["empirical-study"],
