@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-18", "-", "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents",
+     "Ant Healthcare, Ant Group (Sicong Li et al.)", "论文", "厂商", ["构造方式"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.30583", None,
+     "SWE-Carve 保留原问题描述、测试补丁和容器环境，用通过测试的参考补丁定位支撑函数，再从起始代码中分级移除这些函数。作者在四套基准扩展出的 64 个配对任务上报告，五种模型的单次通过率较原题下降 17.2 至 32.8 个百分点。",
+     "不同于直接比较不同来源的简单与困难任务，研究在同一原题上改变需要补齐的代码深度，并审查失败断言是否能由题面及剩余代码推断。结果包含经过审查的测试子集，不代表企业实测；v1 正文未提供可复跑的代码及数据链接。"),
+    ("2026-12-17", "-", "Self-Induced Livelock in LLM Agent Harnesses",
+     "Carnegie Mellon University; San Francisco State University (Xin Xu; Yuxiang Liu; Yang Liu; Jiayu Lu)", "论文", "学界", ["构造方式", "运行与问责"], ["observability", "empirical-study"],
+     "https://arxiv.org/abs/2612.29384", None,
+     "作者用按规则读文件的脚本替换模型，测试会话压缩是否会交替丢掉同一步所需的输入；在六套已发布的运行框架中复现循环。按工具输出和写入行为判断进度的监控，在留出的 48 次脚本循环中均触发停止，并放行 48 次对照运行。",
+     "不同于将重复调用归因于模型或只设轮数上限，研究用无模型脚本隔离了压缩导致的循环，并另用真实模型检查压缩阈值附近的表现。结果限于论文所选的任务与配置，不证明一般工作中不会误停。"),
     ("2026-12-17", "-", "Evaluating Process Rules for AI Coding Agents: A Three-Layer Framework for Compliance, Transfer, and Judge Reliability",
      "EnergiX AI (Jianhe Li)", "论文", "厂商", ["构造方式", "运行与问责"], ["empirical-study"],
      "https://arxiv.org/abs/2612.27948", None,

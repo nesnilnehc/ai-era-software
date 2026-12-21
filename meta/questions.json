@@ -1111,6 +1111,94 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0008",
+      "title": "代码助手反复读同几个文件：现在停，还是再给一轮？",
+      "kind": "决策型",
+      "topics": [
+        "构造方式",
+        "运行与问责"
+      ],
+      "tags": [
+        "agent-progress"
+      ],
+      "basis": "论文的脚本即使能在所需文件齐全时正确完成任务，也会因会话压缩交替丢失输入而反复重读。问题不是它有没有调用工具，而是这次调用有没有让任务往前走。",
+      "value": "示意：助手先读订单规则，又去读退款测试；读完测试后，规则原文被压缩掉了。它反复重读却没改代码。团队要决定，是让它一直运行到预算用完，还是发现重复后提前停并交还用户。",
+      "known": "作者在六套选定的运行框架中复现这一类循环。留出设置上，监控识别并停止 48 次脚本循环，另外 48 次对照运行未被拦下。这是受控环境里的结果。",
+      "unknown": "常见代码任务中，正常的反复核对有多容易被误停？如果日志不断刷新，但任务没有进展，监控能否判对？不同规则的实际耗时、费用与完成率尚未比较。",
+      "next_step": "用同一助手和相同预算跑三类合成任务：交替丢文件、正常逐步核对、日志每次变化但始终没完成。比较实际完成率、首次停止时间、成本及误停率；两个方案都不得把中断标成完成。",
+      "status": "待研究",
+      "updated": "2026-12-22",
+      "merged_into": null,
+      "history": [
+        {
+          "date": "2026-12-22",
+          "reason": "从会话压缩循环的受控实验提出运行停止规则的对照，新增可复用的智能体进展判断标签。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "livelock-governor",
+          "title": "Self-Induced Livelock v1 §6 · 进展监控",
+          "url": "https://arxiv.org/html/2612.29384v1#S6",
+          "checked": "2026-12-22",
+          "evidence": "留出设置下的脚本循环与正常对照及停止策略；不能代替真实开发任务的误停率。"
+        }
+      ],
+      "basis_refs": [
+        "livelock-governor"
+      ],
+      "known_refs": [
+        "livelock-governor"
+      ],
+      "next_step_refs": [
+        "livelock-governor"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2026-12-22",
+          "result": "核读原文 §3、§5–6，确认脚本复现与模型实验是不同证据，并核对监控留出对照；未复跑。",
+          "source_refs": [
+            "livelock-governor"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "按统一的时长或费用上限运行，到线再停。",
+          "basis": "待评估做法：调度器只查已用时间和费用，不判断重读是否合理。到线把已取得的结果及未完成项交给用户。",
+          "conditions": "能及时计量，且可可靠终止运行。",
+          "cost": "简单可预期，但明显空转也可能继续烧额度。",
+          "evidence_needed": "测空转持续时间、剩余费用和到线前完成的比例。",
+          "basis_refs": [],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "livelock-governor"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "在同一总上限下，再加一条按可观察进展提前停止的规则。",
+          "basis": "待评估做法：调度器识别反复读取同一输入、没有新证据或有效写入时，提前交回用户；记录触发理由，不自动重试。",
+          "conditions": "能观察工具结果并分辨新证据与重复日志。",
+          "cost": "要多维护一套判断；合理回读也可能误停。",
+          "evidence_needed": "与 A 比较误停率，特别是途中多次回读但最终能正常完成的任务。",
+          "basis_refs": [
+            "livelock-governor"
+          ],
+          "evidence_refs": [
+            "livelock-governor"
+          ],
+          "counter_refs": [],
+          "target_refs": [
+            "livelock-governor"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {
@@ -1120,6 +1208,7 @@
     "skill-source-resolution": "技能来源核对",
     "resource-cleanup": "资源回收",
     "cost-accounting": "费用核算",
-    "spec-coverage": "规格覆盖"
+    "spec-coverage": "规格覆盖",
+    "agent-progress": "智能体进展判断"
   }
 }
