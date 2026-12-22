@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 22 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:b53bfd6231dfe7bd422f896b</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-23（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。
+未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。
+候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <category>构造方式</category>
+    </item>
     <item>
       <title>[问题] 代码助手反复读同几个文件：现在停，还是再给一轮？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0008</link>
@@ -22,16 +34,26 @@
       <category>运行与问责</category>
     </item>
     <item>
-      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:8051ba82e1cbc53ac19deab8</guid>
+      <title>[资料] Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction</title>
+      <link>https://arxiv.org/abs/2612.35367</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:b599585a79fc64a1b314c2fa603feac84fdf1bf4f6d1ade67b02d19e867acd6b</guid>
       <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-21（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
-已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。
-未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。
-候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <description>原文首发日期：2026-12-21。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+53 名参与者完成五项安全相关编程任务，比较不用 AI、自由使用 AI、提供安全提示和复核指南三种条件。作者在 256 份可分级提交中报告，自由使用 AI 组的不安全提交占 16.8%，有指南组占 1.1%；同时记录提示和自报验证行为。
+收录理由：相较仅检测 AI 代码中的漏洞，此研究在相同任务和助手条件下加入开发者安全提示、输出复核、提交前检查等具体干预，并比较代码安全与交互行为。指南和提示同时变化，单个评分者及混合参与者样本限制外推；不是生产项目的漏洞率，未独立复跑。</description>
       <category>构造方式</category>
+      <category>安全与攻防</category>
+    </item>
+    <item>
+      <title>[资料] Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers</title>
+      <link>https://arxiv.org/abs/2612.35119</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:8dbfafe130e89bbd262448b280abf36ec1074d5d797988cb3437bbea10b6a592</guid>
+      <pubDate>Mon, 21 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-21。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+基准包含 100 项任务，其中 50 项公开。新功能任务由专家预先写好行为、步骤和输入及预期值，验收智能体针对提交的不同实现编写并运行系统级测试，再由判定器核查脚本与执行；代码质量另以参考实现、代码库惯例及改动规模评分。作者报告 46 种配置的最高行为正确性 avg@3 为 60.7%，最高综合 avg@3 为 34.6%。
+收录理由：相较固定接口的测试评测，该研究将预先确定的行为判据与适应实现的测试脚本分开，并以专家标注的 20 项任务、每项三种补丁比较验收器的误接纳和误拒绝。行为评分和质量评分不是同一量，且未衡量真实利益相关方澄清或跨项目协作。未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] DeeperSWE: Same Repository, Deeper Tasks for Coding Agents</title>

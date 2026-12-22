@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-21", "-", "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
+     "Snorkel AI; Princeton University; University of Wisconsin–Madison; Washington State University Tri-Cities (Henry R. Ehrenberg et al.)", "论文", "产学合作", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.35119", None,
+     "基准包含 100 项任务，其中 50 项公开。新功能任务由专家预先写好行为、步骤和输入及预期值，验收智能体针对提交的不同实现编写并运行系统级测试，再由判定器核查脚本与执行；代码质量另以参考实现、代码库惯例及改动规模评分。作者报告 46 种配置的最高行为正确性 avg@3 为 60.7%，最高综合 avg@3 为 34.6%。",
+     "相较固定接口的测试评测，该研究将预先确定的行为判据与适应实现的测试脚本分开，并以专家标注的 20 项任务、每项三种补丁比较验收器的误接纳和误拒绝。行为评分和质量评分不是同一量，且未衡量真实利益相关方澄清或跨项目协作。未独立复跑。"),
+    ("2026-12-21", "-", "Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction",
+     "INESC TEC; University of Porto (José Guedes; Filipe F. Correia; Pavlína Wurzel Gonçalves)", "论文", "学界", ["构造方式", "安全与攻防"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.35367", None,
+     "53 名参与者完成五项安全相关编程任务，比较不用 AI、自由使用 AI、提供安全提示和复核指南三种条件。作者在 256 份可分级提交中报告，自由使用 AI 组的不安全提交占 16.8%，有指南组占 1.1%；同时记录提示和自报验证行为。",
+     "相较仅检测 AI 代码中的漏洞，此研究在相同任务和助手条件下加入开发者安全提示、输出复核、提交前检查等具体干预，并比较代码安全与交互行为。指南和提示同时变化，单个评分者及混合参与者样本限制外推；不是生产项目的漏洞率，未独立复跑。"),
     ("2026-12-18", "-", "DeeperSWE: Same Repository, Deeper Tasks for Coding Agents",
      "Ant Healthcare, Ant Group (Sicong Li et al.)", "论文", "厂商", ["构造方式"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.30583", None,
