@@ -7,16 +7,16 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 23 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
     <item>
       <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:b53bfd6231dfe7bd422f896b</guid>
-      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-23（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:577c375c96a8ab5c21cb4a94</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-24（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
 研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
-已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。
-未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。 DeepSWE-Pro 还发现，单独验收各项功能已通过时，跨功能的共同规则仍可能失败。例如一批数据前半合法、后半无效时，整个批次应不改变原状态；逐项检查不能替代整批检查。作者的联合失败计数来自选定样本，不是所有任务的漏检率。
+未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。
 候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
       <category>构造方式</category>
     </item>
@@ -32,6 +32,28 @@
 候选：A 按统一的时长或费用上限运行，到线再停。；B 在同一总上限下，再加一条按可观察进展提前停止的规则。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?</title>
+      <link>https://arxiv.org/abs/2612.37611</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:c35b7d732161a3cb6897bcf1d58d425cf544fcaa553fa61a1a5c326dd51ab08c</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-22。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+基准包含 94 个代码仓库的 227 项原始任务、22 种语言，将单独行为检查与跨行为的共同约束检查分开。九种模型在统一编码智能体框架下最高单次通过率为 49.78%。在作者选出的 16 组联合检查中，48 个来自未解决提交且各单项检查均通过的模型—检查组合，有 3 个未通过联合检查。
+收录理由：相较已有按条款或入口独立验收的研究，此文把相互依赖的行为与失败原子性、部分完成后的重试等共同约束写进独立验收场景。3/48 来自选择后的组合，不是全基准漏检率；单框架、单次尝试，不衡量非功能属性。论文声明发布复现材料，原仓本轮无法读取，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Digital Nudges for Secure Development: A Controlled Experiment on LLM-Assisted Coding</title>
+      <link>https://arxiv.org/abs/2612.37424</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:4ddebab7de7af91bf3ca40d1eb75b9ee3cc38159eb6859d6c842dbb2e6a7cfec</guid>
+      <pubDate>Tue, 22 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-22。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+97 名软件从业者在实验界面完成三项安全相关编程任务，比较普通扫描提醒与明确告知 AI 生成代码风险的提醒。后者经扫描后修改代码的行为更多（p=0.018），但两组扫描次数、提交中安全问题总数及修复数量未显示显著差异。
+收录理由：相较把安全提示与复核指南整体加入流程的实验，此文在均提供静态扫描工具的条件下比较提醒措辞，并分别测量实际修改行为、扫描结果和信任变化。修改行为不等于成功修复；短期实验与静态检测范围限制外推，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>安全与攻防</category>
     </item>
     <item>
       <title>[资料] Prompt, Guide, Verify: Preventing Security Defects Through Security-Aware Developer-AI Interaction</title>

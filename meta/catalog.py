@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-22", "-", "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
+     "InfiX.ai (Yuanyi Wang et al.)", "论文", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.37611", None,
+     "基准包含 94 个代码仓库的 227 项原始任务、22 种语言，将单独行为检查与跨行为的共同约束检查分开。九种模型在统一编码智能体框架下最高单次通过率为 49.78%。在作者选出的 16 组联合检查中，48 个来自未解决提交且各单项检查均通过的模型—检查组合，有 3 个未通过联合检查。",
+     "相较已有按条款或入口独立验收的研究，此文把相互依赖的行为与失败原子性、部分完成后的重试等共同约束写进独立验收场景。3/48 来自选择后的组合，不是全基准漏检率；单框架、单次尝试，不衡量非功能属性。论文声明发布复现材料，原仓本轮无法读取，未独立复跑。"),
+    ("2026-12-22", "-", "Digital Nudges for Secure Development: A Controlled Experiment on LLM-Assisted Coding",
+     "Hamburg University of Technology; University of British Columbia (Nicolás E. Díaz Ferreyra et al.)", "论文", "学界", ["构造方式", "安全与攻防"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.37424", None,
+     "97 名软件从业者在实验界面完成三项安全相关编程任务，比较普通扫描提醒与明确告知 AI 生成代码风险的提醒。后者经扫描后修改代码的行为更多（p=0.018），但两组扫描次数、提交中安全问题总数及修复数量未显示显著差异。",
+     "相较把安全提示与复核指南整体加入流程的实验，此文在均提供静态扫描工具的条件下比较提醒措辞，并分别测量实际修改行为、扫描结果和信任变化。修改行为不等于成功修复；短期实验与静态检测范围限制外推，未独立复跑。"),
     ("2026-12-21", "-", "Senior SWE-bench: Evaluating Coding Agents as Senior Software Engineers",
      "Snorkel AI; Princeton University; University of Wisconsin–Madison; Washington State University Tri-Cities (Henry R. Ehrenberg et al.)", "论文", "产学合作", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.35119", None,
