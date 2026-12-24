@@ -102,6 +102,16 @@ Item = namedtuple("Item", "first updated title org genre org_kind topics tags ur
 
 # 发布日期, 标题, 出品方, 体裁, 出品方类型, [主题], [标签], 出处, 原件键名（对应 fetched.tsv 的名称列）, 摘要, 收录理由
 ITEMS = [
+    ("2026-12-23", "-", "Can Agentic-based Code Generation Convergence serve as a Correctness Signal?",
+     "Luxembourg Institute of Science and Technology (Aayush Garg; Jordi Cabot; Renzo Degiovanni)", "论文", "学界", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
+     "https://arxiv.org/abs/2612.38770", None,
+     "在 SWE-bench Verified 的 500 项缺陷上用统一 SWE-agent 框架运行九种模型，每项每模型六次。以原测试结果是否相同判定行为一致，再用增强测试另判正确性。GPT-5 与 Claude Opus 4.7 的各六次运行在 208 项完全一致的缺陷中有 174 项通过增强测试（83.6%）。",
+     "相较只比较模型单次正确率或重复执行覆盖范围，此文把重复补丁一致性与独立增强测试区分，并给出同模型、跨模型与难度分组结果。一致仍可能共同漏修，且不是另一模型审查第一份补丁的实验；单框架、单基准和难题小样本限制外推。原文未列完整运行记录入口，未独立复跑。"),
+    ("2026-12-23", "-", "How Are AI Policies Maintained in Open-Source Software? A Preliminary Study",
+     "Kyushu University (Ko Hamada; Sota Nakashima; Masanari Kondo; Yasutaka Kamei)", "论文", "学界", ["运行与问责", "商业与组织"], ["empirical-study"],
+     "https://arxiv.org/abs/2612.38696", None,
+     "研究整理 GitHub 上 1,012 个项目的 1,090 份 AI 政策文件，在可追溯历史的 979 个项目中，194 个至少更新一次；332 条去重更新提交中 163 条强化具体限制。作者按提交作者及共同署名分类，317 条纳入作者分析的更新中 277 条归为人类提交。",
+     "相较目录已有的 AI 政策采用、披露与人工审查研究，本研究追踪采用之后实际如何改规则、由谁改，并以人工标注核查分类结果。未显式署名的 AI 参与可能被遗漏；样本偏活跃 GitHub 项目，不证明规则改动改善质量。作者列出 Zenodo 复现包，本轮不可读，未独立复跑。"),
     ("2026-12-22", "-", "DeepSWE-Pro: Can Coding Agents Complete Long-Horizon Tasks with Interdependent Requirements?",
      "InfiX.ai (Yuanyi Wang et al.)", "论文", "厂商", ["构造方式", "运行与问责"], ["benchmark", "empirical-study"],
      "https://arxiv.org/abs/2612.37611", None,

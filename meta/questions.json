@@ -1241,6 +1241,95 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0009",
+      "title": "修一个缺陷，让两个模型分别写，还是把额度留给独立验收？",
+      "kind": "决策型",
+      "topics": [
+        "构造方式",
+        "运行与问责"
+      ],
+      "tags": [
+        "human-review",
+        "cost-accounting"
+      ],
+      "basis": "一项研究将不同模型生成的补丁在原测试上的结果一致性，与补丁能否通过增强测试分开。多模型结果一致时仍有缺陷未修好；一致性不能直接替代独立验收。",
+      "value": "示意：修复重复导入导致重复入账的缺陷。团队要决定把有限的 AI 额度用于一个实现加独立验收，还是先让两个模型各自实现，再在独立验收中比较。两种做法都必须核对原业务要求，不以两个模型同意就放行。",
+      "known": "在 500 项 SWE-bench Verified 缺陷上采用同一框架，每种模型独立生成六次。GPT-5 与 Claude Opus 4.7 的各六次运行在原测试结果全部一致的 208 项中，174 项通过增强测试，仍有 34 项未通过。该研究评估独立生成的补丁，不是让第二个模型审查第一份补丁；增强测试也可能漏项。",
+      "unknown": "两种方案在真实业务任务的额外检出、耗时和费用差异还未验证。多个模型相互独立生成的收敛结果是否值得其额外费用，以及何时改用第二模型审查第一份补丁，仍需同一任务对照。该研究没有验证第二模型审查的效果。",
+      "next_step": "使用隔离的合成记账示例，先固定首轮导入、重复导入和缺少必要字段三条验收规则。对同批任务分别运行 A 和 B，并由不参与生成的测试人员依据规则独立运行预先编写的用例；埋入已知错误的样本检验用例能拦住。记录额外检出、误拒、生成及验收用量、耗时，不能确认则保留待验，不自动合并。",
+      "status": "待研究",
+      "updated": "2026-12-25",
+      "merged_into": null,
+      "history": [
+        {
+          "date": "2026-12-25",
+          "reason": "新增跨模型重复实现与独立验收的投入比较；与 Q-0007 的条款覆盖不同，本问题关注有限额度分配和一致性误判，复用人工复核与费用核算标签。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "agent-patch-convergence",
+          "title": "Can Agentic-based Code Generation Convergence serve as a Correctness Signal?（§III-D、§IV-B、§V-B/C）",
+          "url": "https://arxiv.org/html/2612.38770v1",
+          "checked": "2026-12-25",
+          "evidence": "原测试判定一致性、SWE-ABS 增强测试判定正确性；图 3 完全跨模型一致样本 174/208。单框架、单基准；难题一致样本少；未独立复跑。"
+        }
+      ],
+      "basis_refs": [
+        "agent-patch-convergence"
+      ],
+      "known_refs": [
+        "agent-patch-convergence"
+      ],
+      "next_step_refs": [
+        "agent-patch-convergence"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2026-12-25",
+          "result": "核读方法、跨模型各六次合并判定、图 3 计数与效度限制；论文不比较单实现独立验收与双实现独立验收，未执行示意试验。",
+          "source_refs": [
+            "agent-patch-convergence"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "一个模型完成修复，另由独立验收者按原要求检查",
+          "basis": "把重复生成的额度留给独立检查和补充反例。测试人员不依赖实现模型的自报，实测重复导入不增加累计金额；失败退回修复。",
+          "evidence_needed": "相同任务和验收时间下，单实现加独立测试的检出率、误拒率及用量。",
+          "conditions": "有可执行的预定业务规则，测试人员可独立取得证据。",
+          "cost": "生成成本较低；仍可能漏掉另一种更合适的实现。",
+          "basis_refs": [
+            "agent-patch-convergence"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "agent-patch-convergence"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "两个不同模型各自生成修复，再独立测试和比较",
+          "basis": "并行生成避免第二个模型只沿用第一个的方案。独立验收者用同一套预定业务用例分别测试两份修复，择合格者；两份一致也必须测试，均失败则返工。",
+          "evidence_needed": "第二份实现是否发现独有正确方案或额外边界，增加的模型用量、审查时间与成功率是否值得。",
+          "conditions": "任务可在隔离环境重复执行，额度允许，独立验收标准相同。",
+          "cost": "多一份生成和验收开销；不同模型可能共享盲点，一致并非可靠证明。",
+          "basis_refs": [
+            "agent-patch-convergence"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "agent-patch-convergence"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {
