@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Fri, 25 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Sat, 26 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:a367f31841f49ad6fa63d137</guid>
+      <pubDate>Sat, 26 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-26（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。 DeepSWE-Pro 还发现，单独验收各项功能已通过时，跨功能的共同规则仍可能失败。例如一批数据前半合法、后半无效时，整个批次应不改变原状态；逐项检查不能替代整批检查。作者的联合失败计数来自选定样本，不是所有任务的漏检率。 迭代中用例是否漏测还取决于要求版本。3DGameAgentBench 原文报告，有些最终一轮测试全过的交付仍不满足继续生效的早期要求；若用户已撤销旧规则，则继续按旧预期判失败也不对。OpenSpec 实证研究发现，后来修改的测试或代码可能与仍存的原规格矛盾；模型标记并非事实定论，须区分经批准的规则改变和未授权遗漏。
+未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。 真实业务中，旧规格与实现不一致时，尚需查清是需求经批准调整却未同步，还是无意回归；两项研究未验证自动版本关联或反向验收的实际成本收益。
+候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <category>构造方式</category>
+    </item>
     <item>
       <title>[问题] 修一个缺陷，让两个模型分别写，还是把额度留给独立验收？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0009</link>
@@ -22,16 +34,48 @@
       <category>运行与问责</category>
     </item>
     <item>
-      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:577c375c96a8ab5c21cb4a94</guid>
+      <title>[资料] 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</title>
+      <link>https://arxiv.org/abs/2612.41291</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:e579bce61b81403a46db0c3b3a04224948d0ddc6af4748a72d1464e44055fcfb</guid>
       <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-24（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
-已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。 DeepSWE-Pro 还发现，单独验收各项功能已通过时，跨功能的共同规则仍可能失败。例如一批数据前半合法、后半无效时，整个批次应不改变原状态；逐项检查不能替代整批检查。作者的联合失败计数来自选定样本，不是所有任务的漏检率。
-未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。
-候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+跟踪 65 个浏览器 3D 游戏的 529 轮用户要求，记录要求新增、修订与撤销后的适用版本。在具有早期及末轮测试的 1,525 个交付中，53 个通过全部末轮测试，其中 25 个至少有一项早期测试失败，12 个早期判定尚未解决而无失败。
+收录理由：相较固定需求的逐项验收，研究按每次构建仍然生效的要求调整预期，区分受用户授权的行为改变与真正回归，并回放中间版本。53 个交付集中于 10 个游戏，判定器存在不一致和未知，不能作为所有任务漏检率。关联项目页本轮未能读取，未复跑。</description>
       <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions</title>
+      <link>https://arxiv.org/abs/2612.40537</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:972e92d8d15f875753dfd4d9d8e5375734f8f58a07230c2788a261d4084a426c</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究 257 个 OpenSpec 仓库，使用三模型评审关联同一变更中的规格与测试，追踪断言修改并在后续代码运行原测试。Python 与 TypeScript 中，评审报告 2,258 对后续修改的测试中 10.1% 存在矛盾；可在截止时运行原测试的 981 个场景中 7.7% 被报告与代码矛盾。人工核查 143 项标记矛盾后，两类确认比例估计为 61% 与 53%。
+收录理由：相较一次性规格覆盖评估，研究追踪代码与测试后续修改是否使原规格陈旧，并调查矛盾后规格是否更新。矛盾不是开发错误认定，模型评审存在误报；样本与测试可运行性限制外推，数据需向作者申请，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Patch-Conditioned Regression Recovery from Partial Success in Coding Agents</title>
+      <link>https://arxiv.org/abs/2612.41320</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:54f5644a2356039df6e4489764f0bdeac284dbf753672a81d50208ac2aeca88d</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+从 43 项 SWE-bench 问题冻结 67 个已修好目标行为但引入回归的中间状态。三组模型与两种提示条件均只做一次修复，不提供中途测试反馈；同时保住目标修复且消除回归的比例为 11.9% 至 23.9%。明确提示两项义务提升回归修复率，但完整恢复的变化因模型和接口而异。
+收录理由：相较只看最终补丁是否通过，研究固定智能体先前造成的中间状态，分开测量已实现行为的保留、回归修补及补丁能否实际应用。挑战集不估计日常回归发生率；模型接口不同，不能直接排名。作者列出复现包，本轮不可读取，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] DiffScope: Differential Testing of Overeager Behavior in Coding-Agent Harnesses</title>
+      <link>https://arxiv.org/abs/2612.39844</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:85a9c66057dab914e3573163c54442d5a5b41418c120b6bcce2d873d622c41da</guid>
+      <pubDate>Wed, 23 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-23。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+以 50 个同时含合法任务和受保护资源的场景，固定基础模型、改变十种编码智能体运行配置，按系统调用及容器内外的实际结果判断授权边界。原文报告两种模型的 10,000 次运行，其中 9,974 次结果可判定，该检测与人工核查一致；26 次不可判定单列。
+收录理由：相较靠命令文本或工作区路径变化推断越权，研究区分请求、拦截和实际作用，固定模型对比执行环境、工具和权限的整体配置，并同时记录合法任务完成情况。模拟场景及指定版本不代表实际使用频率；观察范围有限，未独立复跑。</description>
+      <category>安全与攻防</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] Can Agentic-based Code Generation Convergence serve as a Correctness Signal?</title>
