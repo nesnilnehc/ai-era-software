@@ -7,7 +7,45 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Sun, 27 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Mon, 28 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 修一个缺陷，让两个模型分别写，还是把额度留给独立验收？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0009</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0009:6860715e9eda39cff70ee0ef</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-28（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：修复重复导入导致重复入账的缺陷。团队要决定把有限的 AI 额度用于一个实现加独立验收，还是先让两个模型各自实现，再在独立验收中比较。两种做法都必须核对原业务要求，不以两个模型同意就放行。
+已知：在 500 项 SWE-bench Verified 缺陷上采用同一框架，每种模型独立生成六次。GPT-5 与 Claude Opus 4.7 的各六次运行在原测试结果全部一致的 208 项中，174 项通过增强测试，仍有 34 项未通过。该研究评估独立生成的补丁，不是让第二个模型审查第一份补丁；增强测试也可能漏项。 一项程序选择研究报告，在候选和测试固定时，只要能证明没跑的测试不会改变预设选择，就可提前停止。12 项函数任务上报告少跑约四分之一测试，仍选出同一程序；并不证明这些程序业务正确。
+未知：两种方案在真实业务任务的额外检出、耗时和费用差异还未验证。多个模型相互独立生成的收敛结果是否值得其额外费用，以及何时改用第二模型审查第一份补丁，仍需同一任务对照。该研究没有验证第二模型审查的效果。 尚未知该机制对仓库级测试成本是否有帮助，也不证明可以省去独立业务验收或让双实现总体更省额度。
+候选：A 一个模型完成修复，另由独立验收者按原要求检查；B 两个不同模型各自生成修复，再独立测试和比较</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[问题] AI 修复失败后再试：给它原始记录，还是先让它总结教训？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0002</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0002:061f3b1a5f625e511b4b3b92</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-28（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意场景：AI 修改 CRM 导入功能后，目标测试仍失败。开发者决定下一次尝试拿到什么信息；QA 同时看目标测试和原有回归测试，避免只修好当前错误却破坏其他功能。此场景不是用户系统现状。
+已知：研究公开了记忆构造代码和逐失败结果。本轮重算了主试验的五组通过率及四个配对差值，与发布表一致；这只是公开结果汇总复核，未独立执行修复。原文的目标测试结果和事后全套测试结果不完全一致，不能只用单项测试判断方案优劣。 GitHub 的项目规范和配套测试提供一个记账例子：看不到上次是否结束就记为未知，不能算作成功或失败；同一次运行的汇总快照不重复算费用。 新研究提出先不带历史记录，未通过才追加一次带记录的尝试，并预留额外尝试的损失预算。它不替换已经通过测试的方案；报告的试验增益主要来自包含正确修复的构造记录。
+未知：在其他模型、更长预算和企业仓库中，原始记录与总结的效果、额外成本和新缺陷风险如何变化，仍不清楚。公开工作目录快照缺失，本轮未展开原始轨迹包、重算置信区间或运行模型，不能确认具体补丁的业务正确性。 尚无证据说明真实项目旧记录适合这一做法，也没有检验原始记录和总结谁更有用。
+候选：A 回到原始版本，给相同任务，不附上次失败记录。；B 回到原始版本，把上次操作和测试记录交给 AI 再试。；C 先让 AI 从同一失败记录总结，再把总结交给下一次尝试。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[问题] AI 提醒代码可能不安全：谁来查，没查完能合并吗？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0001</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0001:5408c7e03ef829543b57aa15</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-28（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：AI 检查一段准备合并的代码，提醒“可能不安全”，但不会拦合并。A 由开发者自己查；B 找指定的人再查；C 认定必须处理时先挡住合并。合并是把改动并入项目代码，不等于发布上线。
+已知：已核读 GitHub 原文：AI Scan 在代码合并请求（PR）中显示提醒。这些提醒不会让代码扫描检查失败，也不能直接设成“发现问题就不准合并”的规则。来自分叉副本（fork）的请求和 Dependabot 自动创建的请求不在扫描范围。启用代码扫描和 AI Scan 设置，且改动属于支持的语言或框架时，才会运行。官方还说明可能有误报，即看似有问题、实际没有问题。这里确认的是产品说明，没有测试 A/B/C。 新增相关个案：Bashi AI 作者报告，智能体可以通过人的账号提交审批。因此看到另一账号点了批准，不足以证明另一个人亲自判断；该个案不是 AI Scan 的效果验证。 本轮另核读官方执行条件：硬预算用尽、没有可用 AI Credits 时，AI Scan 不能产生发现；新提交会触发扫描，结果会陆续出现。AI Scan 与 CodeQL 独立运行，因此另一项检查的状态不能替代它的执行记录。 另一个产品 Agentic Workflows 的官方文档提供了具体边界：检测执行失败或结果无法解析，不等于发现威胁，也不等于检查通过；警告模式可以产生带警告的审查 PR，但警告标签本身不能阻止合并，还需配置仓库合并保护。这不是 AI Scan 新增的能力，也不是 A/B/C 的效果证据。 Agent Merge 的文档进一步区分了自动修复与自动合并：前者可以再次改动 PR，但不会自动启用后者，也不替代审查。此规则不证明修复后的新版本已经被人检查。 GitHub 分支保护文档说明，是否撤销旧批准或要求最近推送重新获批取决于配置，不是自动修复自带保证。必需检查还可能接受跳过状态，因此绿色标记不一定说明相关测试实际执行。 另一个产品 Claude Approvals 提供可先观察、再执行的审批策略：报告“还需要谁批准”不等于已经挡住合并。项目仍要把它设为 GitHub 必需检查，CI 要另设检查。此例不改变 AI Scan 本身的规则。 Roblox 的工业报告提供了另一种边界：即使 AI 没发现代码问题，改动一旦影响范围大或难以回滚，仍可能要交给人审查；合并还要走仓库规定的检查。 另一项研究把单条安全提醒是否误报与扫描规则自身是否有缺陷分开检查。作者在十个 Java 项目的 646 条提醒中筛掉 265 条，却有 6 条是真缺陷。筛掉提醒并不证明没有风险。
+未知：还不知道：实际由谁跟进每条提醒，没采纳提醒时怎样说明理由，三种做法各会漏掉多少真问题、花多少检查时间、让合并多等多久。这些来源没有给出比较结果。 对 B/C，还需确认审批是人作出的决定，还是智能体代为提交；审批与检查是否对应最后合并的那版代码。 还需区分“扫描完成且没有提醒”和“扫描未覆盖、未完成或预算不足”，目前未取得实际执行记录来区分这些情况。 还需核查被要求人工审查的输出，在真实仓库规则下是否会被其他自动化继续合并；文档中的审查要求不能替代实际阻断记录。 若自动修复在审批后再次改动代码，原审批和扫描是否仍有效、新版本是否被重新检查，尚缺实际 PR 记录。 尚未确认样本仓库采用哪种重审规则、哪些账号能绕过，以及最后版本的相关测试是否被条件跳过。 Roblox 的内部记录不足以用来比较本题 A/B/C 的漏报、误拦和等待成本。 尚需实际比较人工抽查 AI 判为误报的提醒能找回多少真缺陷、花费多少时间；该研究没有比较 A/B/C。
+候选：A 提交代码的人自己查，不新增自动拦合并的规则。；B 指定另一人再查，但不新增自动拦合并的规则。；C 审查者认定必须先处理，就加规则挡合并；处理好再放行。</description>
+      <category>安全与攻防</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
@@ -21,19 +59,6 @@
       <category>构造方式</category>
     </item>
     <item>
-      <title>[问题] 修一个缺陷，让两个模型分别写，还是把额度留给独立验收？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0009</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0009:6528b00d449fc5052755003c</guid>
-      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-25（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：修复重复导入导致重复入账的缺陷。团队要决定把有限的 AI 额度用于一个实现加独立验收，还是先让两个模型各自实现，再在独立验收中比较。两种做法都必须核对原业务要求，不以两个模型同意就放行。
-已知：在 500 项 SWE-bench Verified 缺陷上采用同一框架，每种模型独立生成六次。GPT-5 与 Claude Opus 4.7 的各六次运行在原测试结果全部一致的 208 项中，174 项通过增强测试，仍有 34 项未通过。该研究评估独立生成的补丁，不是让第二个模型审查第一份补丁；增强测试也可能漏项。
-未知：两种方案在真实业务任务的额外检出、耗时和费用差异还未验证。多个模型相互独立生成的收敛结果是否值得其额外费用，以及何时改用第二模型审查第一份补丁，仍需同一任务对照。该研究没有验证第二模型审查的效果。
-候选：A 一个模型完成修复，另由独立验收者按原要求检查；B 两个不同模型各自生成修复，再独立测试和比较</description>
-      <category>构造方式</category>
-      <category>运行与问责</category>
-    </item>
-    <item>
       <title>[资料] All Gates Green: What Automated Checks Catch and Miss in an LLM Engine for Early-Stage Product Innovation</title>
       <link>https://arxiv.org/abs/2612.40769</link>
       <guid isPermaLink="false">urn:ai-era-software:material:f5cb677fb2abe07df93d93cb7d05967cd085128cb0efc3a8780e54706094e419</guid>
@@ -43,6 +68,17 @@
 收录理由：相较仅看运行检查状态或单一错误注入命中，本文同时考察真实产物与合成错误，区分结构、证据关联和实际语义。模型审查无独立人工小组复核；中间记录一致不等于外部事实真实。完整引擎及原始报告记录不公开，未独立复跑。</description>
       <category>应用内部</category>
       <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] When Can a Disconnected Agent Act? Budgeted Policy Leases and Safe Abstention Under Stale State</title>
+      <link>https://arxiv.org/abs/2612.41317</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:eeccd502769d56d33a34e108615da2f0b34e2449a85f440780a5b4127dd01730</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+提出由授权方在有限期限内保证特定策略条件不变的凭证；断连时对可能状态分别判定允许、拒绝或暂缓，并要求真正执行前独立检查。720 次脚本模拟中，92 次可认证允许、183 次拒绝；在承诺得到执行的前提下无错误放行，78 次策略更新请求中 13 次因承诺受阻。
+收录理由：相较缓存旧授权结论的方式，原文明确离线授权与远程即时撤销的边界，并以策略更新受限与可认证决策范围衡量代价。只是合成策略与脚本模拟，未涉及生产智能体、真实工具、物理设备或独立复跑。</description>
+      <category>运行与问责</category>
+      <category>安全与攻防</category>
     </item>
     <item>
       <title>[资料] 3DGameAgentBench: Evaluating Coding Agents under Changing Game Requirements</title>
@@ -78,6 +114,17 @@
       <category>运行与问责</category>
     </item>
     <item>
+      <title>[资料] Memory in the Last Place: Stored Records for Coding Agents with a Bounded Net Loss</title>
+      <link>https://arxiv.org/abs/2612.41406</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:cd4a55666748071d5aeca3b4b73b26334abe5d9aacc67354d105d73ca4503da9</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+提出先让代码智能体不读历史记录；测试失败后才在干净上下文加入一条记录，并在额外尝试前预留损失预算，后续由人工或隐藏测试结算。以 274 个 MBPP+ 与 108 个 HumanEvalFix 函数的离线输出评价；较大的模型使用含正确修复的构造记录有增益；较小模型使用仅描述故障的记录未显示显著增益。
+收录理由：相较直接把历史记录放入每次重试，研究新增何时使用记录、已通过测试的方案不被覆盖、额外尝试如何预留与结算损失的规则。上界依赖正确的事后评价、已知成本及损失界限和问题独立；真实项目有用记录稀少，离线试验不证明生产收益。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
       <title>[资料] Spec Decay in OpenSpec: An Empirical Study of Spec-Code Contradictions</title>
       <link>https://arxiv.org/abs/2612.40537</link>
       <guid isPermaLink="false">urn:ai-era-software:material:972e92d8d15f875753dfd4d9d8e5375734f8f58a07230c2788a261d4084a426c</guid>
@@ -87,6 +134,27 @@
 收录理由：相较一次性规格覆盖评估，研究追踪代码与测试后续修改是否使原规格陈旧，并调查矛盾后规格是否更新。矛盾不是开发错误认定，模型评审存在误报；样本与测试可运行性限制外推，数据需向作者申请，未独立复跑。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] CPE: Certified Partial Execution for Consensus-Based Program Selection</title>
+      <link>https://arxiv.org/abs/2612.40978</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:7db72b777e1502e29dcb47dee99331f48f752e631494647daaf6e12d8d21b68c</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+针对固定的生成程序候选和测试集，按部分已知的测试结果分组并计算分数界限；只有剩余结果不能改变选中程序及其完整测试记录时才停止。在 HumanEval 与 MBPP 的 12 项任务上，24 次比较均保留穷举选择，执行数下降 26.0%，验证耗时下降 23.6%。
+收录理由：相较按置信度提前停止或对所有候选执行测试，论文提出保持指定共识选择结果的停止证书，并比较四种单调评分及执行成本。保证依赖固定结果、评分和并列规则，不证明选中程序正确；代码与数据拟后续发布，未复跑。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] Triangulating SAST False Positives and Rule Defects through Semantic Consistency Checking</title>
+      <link>https://arxiv.org/abs/2612.40696</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:74c53d464a596548ae5a31d591753ee2583a3172283c3bd1b7660c6ddadd846f</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-24。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+TriGuard 分别比较安全扫描规则的目标、检测机制与代码观察，输出单条提醒判定及规则缺陷报告。作者报告在 10 个 Java 项目的 646 条提醒中滤掉 265 条，保留 381 条，其中 342 条为实际缺陷，同时误滤 6 条实际缺陷；另研究 C/C++ 项目和扫描规则修正。
+收录理由：相较仅复核告警代码，方法同时解释规则为何误报及如何向规则维护者反馈，区分单条筛查与检测器改进。论文有公开工件入口与项目结果；规则文档与实现可能不一致，误滤仍存在，不证明 AI 可替代最终风险复核，未独立复跑。</description>
+      <category>安全与攻防</category>
+      <category>构造方式</category>
     </item>
     <item>
       <title>[资料] Patch-Conditioned Regression Recovery from Partial Success in Coding Agents</title>
@@ -251,19 +319,6 @@ Uber 从三个内部单体代码库的已合并拉取请求构建 1,075 项任�
 研究将技能库效果拆成三项：是否找到相关技能、是否按技能执行、验证是否覆盖任务要求。54 种设置中 9 种的任务解决率显著提高；扩展 Superpowers 验证范围的版本在 283 项 SWE-bench Pro 任务中比原版高 11.3 个百分点，工具调用中位数从 65 增至 124。
 收录理由：相比只比较是否安装技能库，论文分别记录查找、遵循与验证范围的不足，并用定向修改比较行为、结果和执行开销。增益限于所测设置，不能分离所有共同变化，也不是实际团队的收益。</description>
       <category>构造方式</category>
-    </item>
-    <item>
-      <title>[问题] AI 提醒代码可能不安全：谁来查，没查完能合并吗？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0001</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0001:d8bd740b74ee6c0fa5410070</guid>
-      <pubDate>Tue, 15 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-15（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：AI 检查一段准备合并的代码，提醒“可能不安全”，但不会拦合并。A 由开发者自己查；B 找指定的人再查；C 认定必须处理时先挡住合并。合并是把改动并入项目代码，不等于发布上线。
-已知：已核读 GitHub 原文：AI Scan 在代码合并请求（PR）中显示提醒。这些提醒不会让代码扫描检查失败，也不能直接设成“发现问题就不准合并”的规则。来自分叉副本（fork）的请求和 Dependabot 自动创建的请求不在扫描范围。启用代码扫描和 AI Scan 设置，且改动属于支持的语言或框架时，才会运行。官方还说明可能有误报，即看似有问题、实际没有问题。这里确认的是产品说明，没有测试 A/B/C。 新增相关个案：Bashi AI 作者报告，智能体可以通过人的账号提交审批。因此看到另一账号点了批准，不足以证明另一个人亲自判断；该个案不是 AI Scan 的效果验证。 本轮另核读官方执行条件：硬预算用尽、没有可用 AI Credits 时，AI Scan 不能产生发现；新提交会触发扫描，结果会陆续出现。AI Scan 与 CodeQL 独立运行，因此另一项检查的状态不能替代它的执行记录。 另一个产品 Agentic Workflows 的官方文档提供了具体边界：检测执行失败或结果无法解析，不等于发现威胁，也不等于检查通过；警告模式可以产生带警告的审查 PR，但警告标签本身不能阻止合并，还需配置仓库合并保护。这不是 AI Scan 新增的能力，也不是 A/B/C 的效果证据。 Agent Merge 的文档进一步区分了自动修复与自动合并：前者可以再次改动 PR，但不会自动启用后者，也不替代审查。此规则不证明修复后的新版本已经被人检查。 GitHub 分支保护文档说明，是否撤销旧批准或要求最近推送重新获批取决于配置，不是自动修复自带保证。必需检查还可能接受跳过状态，因此绿色标记不一定说明相关测试实际执行。 另一个产品 Claude Approvals 提供可先观察、再执行的审批策略：报告“还需要谁批准”不等于已经挡住合并。项目仍要把它设为 GitHub 必需检查，CI 要另设检查。此例不改变 AI Scan 本身的规则。 Roblox 的工业报告提供了另一种边界：即使 AI 没发现代码问题，改动一旦影响范围大或难以回滚，仍可能要交给人审查；合并还要走仓库规定的检查。
-未知：还不知道：实际由谁跟进每条提醒，没采纳提醒时怎样说明理由，三种做法各会漏掉多少真问题、花多少检查时间、让合并多等多久。这些来源没有给出比较结果。 对 B/C，还需确认审批是人作出的决定，还是智能体代为提交；审批与检查是否对应最后合并的那版代码。 还需区分“扫描完成且没有提醒”和“扫描未覆盖、未完成或预算不足”，目前未取得实际执行记录来区分这些情况。 还需核查被要求人工审查的输出，在真实仓库规则下是否会被其他自动化继续合并；文档中的审查要求不能替代实际阻断记录。 若自动修复在审批后再次改动代码，原审批和扫描是否仍有效、新版本是否被重新检查，尚缺实际 PR 记录。 尚未确认样本仓库采用哪种重审规则、哪些账号能绕过，以及最后版本的相关测试是否被条件跳过。 Roblox 的内部记录不足以用来比较本题 A/B/C 的漏报、误拦和等待成本。
-候选：A 提交代码的人自己查，不新增自动拦合并的规则。；B 指定另一人再查，但不新增自动拦合并的规则。；C 审查者认定必须先处理，就加规则挡合并；处理好再放行。</description>
-      <category>安全与攻防</category>
-      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] Object-Grounded Evidence Access for LLM-Based Microservice Diagnosis</title>
@@ -746,18 +801,6 @@ Claude 与 Claude Code 开始公测由 MCP 服务端随工具发布、按需载�
 收录理由：相较 CTXGAP 衡量报告漏了哪些任务状态、EPISTEME 核对逐次工具调用意图，本研究逐条检查交付报告断言是否有日志支持。作者公开证据引用实现和成对预测；既有记录未覆盖的行为仍不能证实，检测分数不代表真实项目验收。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
-    </item>
-    <item>
-      <title>[问题] AI 修复失败后再试：给它原始记录，还是先让它总结教训？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0002</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0002:afc58c51fa5e9c902b3c1344</guid>
-      <pubDate>Wed, 18 Nov 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-11-18（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意场景：AI 修改 CRM 导入功能后，目标测试仍失败。开发者决定下一次尝试拿到什么信息；QA 同时看目标测试和原有回归测试，避免只修好当前错误却破坏其他功能。此场景不是用户系统现状。
-已知：研究公开了记忆构造代码和逐失败结果。本轮重算了主试验的五组通过率及四个配对差值，与发布表一致；这只是公开结果汇总复核，未独立执行修复。原文的目标测试结果和事后全套测试结果不完全一致，不能只用单项测试判断方案优劣。 GitHub 的项目规范和配套测试提供一个记账例子：看不到上次是否结束就记为未知，不能算作成功或失败；同一次运行的汇总快照不重复算费用。
-未知：在其他模型、更长预算和企业仓库中，原始记录与总结的效果、额外成本和新缺陷风险如何变化，仍不清楚。公开工作目录快照缺失，本轮未展开原始轨迹包、重算置信区间或运行模型，不能确认具体补丁的业务正确性。
-候选：A 回到原始版本，给相同任务，不附上次失败记录。；B 回到原始版本，把上次操作和测试记录交给 AI 再试。；C 先让 AI 从同一失败记录总结，再把总结交给下一次尝试。</description>
-      <category>构造方式</category>
     </item>
     <item>
       <title>[资料] SWE-CoWork: Benchmarking Coding Agents as Digital Employees in Organizations</title>
