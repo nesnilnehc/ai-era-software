@@ -7,7 +7,19 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Tue, 29 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:d45a29ff79f288154e88ecee</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-30（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
+已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。 DeepSWE-Pro 还发现，单独验收各项功能已通过时，跨功能的共同规则仍可能失败。例如一批数据前半合法、后半无效时，整个批次应不改变原状态；逐项检查不能替代整批检查。作者的联合失败计数来自选定样本，不是所有任务的漏检率。 迭代中用例是否漏测还取决于要求版本。3DGameAgentBench 原文报告，有些最终一轮测试全过的交付仍不满足继续生效的早期要求；若用户已撤销旧规则，则继续按旧预期判失败也不对。OpenSpec 实证研究发现，后来修改的测试或代码可能与仍存的原规格矛盾；模型标记并非事实定论，须区分经批准的规则改变和未授权遗漏。 另一个报告生成系统的研究发现，针对人工构造错误提高检查命中率，并不代表同样能抓住真实产物中的语义错误；该结果来自报告生成系统，不是软件规格测试的通用漏检率。 webProgramBench 对相同重建结果的分层比较显示，只核界面可能漏掉服务与保存状态错误。修复声明研究表明新增独立检查可过滤部分错误完成声明，但仍有错误声明通过。
+未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。 真实业务中，旧规格与实现不一致时，尚需查清是需求经批准调整却未同步，还是无意回归；两项研究未验证自动版本关联或反向验收的实际成本收益。 仍需在真实软件改动中检验人工构造的错误能否代表实际漏项，不能直接套用报告系统的检测比例。 以上研究未证明实际项目应给每条要求都加入三层验收，也未比较本问题 A/B 的时间与漏检。
+候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <category>构造方式</category>
+    </item>
     <item>
       <title>[问题] AI 提醒代码可能不安全：谁来查，没查完能合并吗？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0001</link>
@@ -47,16 +59,47 @@
       <category>构造方式</category>
     </item>
     <item>
-      <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0007:99b92d8728531e756412a577</guid>
-      <pubDate>Sun, 27 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-27（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：导出正常记录通过了，但规格还要求“缺少月份不能导出”。团队要决定只补写逐条验收用例，还是也故意做出一版会导出的错误实现，确认测试真的能拦住。
-已知：论文用条款级证据区分“这条要求是否被测试检出”和“测试套件是否整体通过”。变异未被检出不能直接判定测试有缺口。 AWS 报告的一次实际测试还发现，状态码正确，拒绝理由却错；只检查状态码的测试会放过它。比较两版生成断言不等于运行错误实现。Spec2Repo 报告另一种遗漏：发送请求时使用了正确的缓存键，但用同一请求查缓存时却返回未命中；智能体自写的测试只检查了发送路径。覆盖一条路径，不等于覆盖这条规则的所有入口。 Kiro 公布了一种逐条验收流程：把原要求拆开，按原要求写预期结果，为每条找证据；不把整套回归通过当作逐条验收。 Senior SWE-bench 采用另一种逐条验收方法：事前固定输入及预期，而不是固定实现接口；提交后让独立验收智能体适配实际接口编写和运行测试，再检查脚本是否忠于这些预期。 DeepSWE-Pro 还发现，单独验收各项功能已通过时，跨功能的共同规则仍可能失败。例如一批数据前半合法、后半无效时，整个批次应不改变原状态；逐项检查不能替代整批检查。作者的联合失败计数来自选定样本，不是所有任务的漏检率。 迭代中用例是否漏测还取决于要求版本。3DGameAgentBench 原文报告，有些最终一轮测试全过的交付仍不满足继续生效的早期要求；若用户已撤销旧规则，则继续按旧预期判失败也不对。OpenSpec 实证研究发现，后来修改的测试或代码可能与仍存的原规格矛盾；模型标记并非事实定论，须区分经批准的规则改变和未授权遗漏。 另一个报告生成系统的研究发现，针对人工构造错误提高检查命中率，并不代表同样能抓住真实产物中的语义错误；该结果来自报告生成系统，不是软件规格测试的通用漏检率。
-未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。 真实业务中，旧规格与实现不一致时，尚需查清是需求经批准调整却未同步，还是无意回归；两项研究未验证自动版本关联或反向验收的实际成本收益。 仍需在真实软件改动中检验人工构造的错误能否代表实际漏项，不能直接套用报告系统的检测比例。
-候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
+      <title>[资料] Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair</title>
+      <link>https://arxiv.org/abs/2612.44815</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:a2a31dc935243f00103b868deae4dc263ed3386e058fcc22678b1a02c714ffdc</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-28。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究将代码补丁、完成声明与支持该声明的执行证据分别记录。对 24 个 SWE-bench Verified 问题的 1,296 次归档任务进行分析；在 14 个问题的 504 次直接修复中，额外行为检查保留 209 个有测试支持的声明，排除 95 个错误声明，精确率由 43.5% 升至 54.3%。
+收录理由：相较只评价补丁通过率，论文在固定补丁下比较声明筛选，并审计测试与交付版本的对应关系，区分重新修复带来的变化与复核带来的变化。额外检查为事后编写，仍漏掉 176 个错误声明；基准通过不等于业务正确，未独立复跑。</description>
       <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?</title>
+      <link>https://arxiv.org/abs/2612.44359</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:90c1f5651ae090e7723d7b164def661e4cdc4146bd5327ff21a56acc8d4e3457</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-28。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+对 40 个真实应用设计按前置状态依赖排序的验收流程，先在参考应用上验证生成的测试，再从界面、服务和持久化三层共同检查重建系统。作者报告 14,302 个有效执行测试；五个被测模型的平均测试通过率在三层共同核验时为 27.06%，仅核界面时为 53.85%。
+收录理由：相较截图或孤立功能测试，论文用同一候选的分层消融衡量不完整验收所产生的差异，要求真实后端状态与用户行为一致。评测未衡量视觉还原、性能等价，也只覆盖已验证的部分功能，未独立复跑。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] A Framework for Assessing Agentic Software Development Environments</title>
+      <link>https://arxiv.org/abs/2612.44951</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:0a8e2c7467f3ca637507102b5a6f0ee58284f52da92dcd8344617392964acce8</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-28。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+提出分别评价工程方法、业务知识、设计决策和推进流程的四维框架，按知识是否隐式、文字化、可结构化检查或可形式验证分四级。两名作者独立评定截至 2026 年 10 月选取的工具与公开案例，讨论分歧后形成对照表。
+收录理由：相较仅以智能体能力或流程名称比较研发工具，原文给出可按知识类别检视的分级标准、案例判断及依据，区分自然语言指令、可执行检查与形式证明。评级来自选取的公开资料（含厂商自述），并非行业全量、实际效果比较或独立实施验证。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] AutoSE: A Local-First Software Engineering Agent for Small Open-Weight Models</title>
+      <link>https://arxiv.org/abs/2612.41927</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:8781ed6ddf66bf4bccc848dc311e6e8120e8248c31a39f5b17bdbdcb297adb70</guid>
+      <pubDate>Fri, 25 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-25。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+描述本地小模型编码智能体如何按实际可用上下文限额运行、按任务复杂度选择阶段、依据需求清单检查完成声明，并记录可撤销文件改动。作者比较 42 个 SWE-rebench 问题及 20 个 DeepSWE 任务；小模型组本工具通过 4/84 次，两个对照分别 6/84 和 3/84。
+收录理由：相较直接替换本地推理端点，原文给出上下文裁剪检测、分级工作流、独立状态检查及变更撤销的设计和同模型对照。长任务无一完整解决；通过率低且置信区间重叠，不能断定工具优越，也未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] All Gates Green: What Automated Checks Catch and Miss in an LLM Engine for Early-Stage Product Innovation</title>
