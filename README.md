@@ -18,7 +18,7 @@
 
 - **要交互探索**：[AI 重构软件 · 一手材料](https://ai-era-software.nesnilnehc.top)，公开访问，无需登录。提供七主题导览、材料关系图（手机端为主题分支图）、搜索筛选和原文入口。
 
-- **要数据**：[`index.tsv`](index.tsv)，311 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
+- **要数据**：[`index.tsv`](index.tsv)，318 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
 
 - **要翻看**：本页下方的[清单表](#清单按发布时间倒序)，按首发时间倒序。
 
@@ -37,9 +37,9 @@ rg 'MCP' index.tsv
 rg '商业与组织' index.tsv
 ```
 
-**抓取记录最近更新：2026-09-23**——140／311 条有与当前出处一致的抓取记录，其余 171 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
+**抓取记录最近更新：2026-09-23**——140／318 条有与当前出处一致的抓取记录，其余 178 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
 
-**内容摘要：309／311 条已核实补齐**——摘要只概括原文事实，不含评价。
+**内容摘要：316／318 条已核实补齐**——摘要只概括原文事实，不含评价。
 
 以下条目暂不提供摘要：
 
@@ -50,6 +50,13 @@ rg '商业与组织' index.tsv
 
 | 日期 | 材料 | 出品方（品牌；代表产品/项目） | 分类 |
 |---|---|---|---|
+| 2026-12-29 | [Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls](https://arxiv.org/abs/2612.46686)<br>论文 · 学界<br>摘要：研究用 HarnessCheck 注入停止、崩溃及超时，比较实际副作用、执行器掌握的事实和恢复后的消息。在 15 套编码执行框架的 16 个版本、226 个场景中，144 个报告违反知识边界；五套框架与五模型族的对照中，保留调用记录并准确报告未知使重复动作由 203/315 降至 11/314。<br>收录理由：相较仅记录取消或重试，研究把已开始调用、未知结果、仍在运行和服务端可查询状态分开，并实测恢复消息与状态查询对重复副作用的影响。消息修补不能保证远端工作终止；Linux 容器和模拟服务限制外推，复现包拟发表时开放，未独立复跑。 | Harbin Institute of Technology; Fudan University; Beijing Tongming Lake Information Technology Application Innovation Center; Renmin University of China; Peking University (Shuyang Xie et al.) | **主题** `构造方式` `运行与问责`<br>**标签** `observability` `可观测` `empirical-study` `实证测量` |
+| 2026-12-29 | [Beyond SDK Upgrades: Migration Responses and Protocol Support in the MCP Ecosystem](https://arxiv.org/abs/2612.46586)<br>论文 · 学界<br>摘要：研究分析 32,939 个 GitHub 仓库的 MCP SDK v2 采用信号、v1 上限约束以及源码推断的协议支持。人工核对确认至少 8.6% 的可分类 TypeScript v2 服务仍只提供旧协议；观察窗口内匹配对照的 30 日采用信号比例为 32.1% 与 31.0%。<br>收录理由：相较只统计依赖升级，研究依据两种 SDK 的服务入口区分依赖声明、协议支持和功能实现。版本上限的比较随匹配与同日事件处理而变化，并非因果证明；源码推断不等于已部署服务的握手或功能实测，未独立复跑。 | University of Nevada, Las Vegas (Daniel Ogenrwot; Woojoong Kim; John Businge) | **主题** `协议与生态` `构造方式`<br>**标签** `MCP` `empirical-study` `实证测量` |
+| 2026-12-29 | [When Requirements Leave Choices Open: How Coding Agents Ask, Assume, and Implement](https://arxiv.org/abs/2612.46079)<br>论文 · 产学合作<br>摘要：DClar-Bench 在 11 个仓库的 50 项实现任务中记录 95 项未定业务行为，分别检查智能体是否提问、是否精准澄清及最终补丁实现。三个模型使用同一 OpenHands；无唯一仓库先例的决定被提出澄清的比例为 44.8%，有明确先例时为 22.0%。两款模型明确澄清后的实现正确率为 98.1% 和 94.2%。<br>收录理由：相较只按最终测试通过率评价需求处理，研究区分需求是否明示待定项、仓库是否提供先例及错误选择后果，再检查实际实现。澄清与未澄清非随机分配，单轮、单框架、部分细分样本较小；未证明强制提问的因果收益或真实企业效果，未独立复跑。 | Zhejiang University; WeChat Pay, Tencent Inc (Kunyi Li et al.) | **主题** `构造方式` `商业与组织`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
+| 2026-12-29 | [AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement](https://arxiv.org/abs/2612.45715)<br>论文 · 厂商<br>摘要：提出事前固定验收要求、记录任务归属和交接提交、按拟合并版本检查，并区别发现缺陷与批准变更。在七个项目 21 份独立实现中，14 份通过所有自写测试，仅一份同时通过全部隐藏测试；15 组同行测试对比中，9 组偏向隐藏测试表现较低的实现。另分析六周组织合并记录。<br>收录理由：相较一般智能体追踪与相互复核，材料明确验收独立于实施者及回读确切版本的工程规则，并比较自写、同行及隐藏测试。受控比较使用一个模型，多数每配置每任务仅运行一次，现场记录含人工变更且有自选偏差，不证明异模型复核优越或实际组织因果收益，未独立复跑。 | OpenCSG (Yongyao Duan et al.) | **主题** `构造方式` `运行与问责` `商业与组织`<br>**标签** `empirical-study` `实证测量` `orchestration` `编排` |
+| 2026-12-29 | [HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents](https://arxiv.org/abs/2612.45906)<br>论文 · 学界<br>摘要：框架为每项有历史状态的授权规则声明逻辑归属对象，检查存储键与生命周期是否匹配，并在外部操作前以事务协调并发及恢复。作者在 2,304 个基准场景及 SDK、MCP、进程故障等试验中报告，60 次一次性授权竞争均仅放行一次；可幂等和查询的 360 次恢复均完成且无重复，不可查询的 180 次保持待核状态。<br>收录理由：相较仅使用会话 ID 或请求 ID 保存授权历史，论文单独验证同一授权跨会话及不同归属共用通道的错误，并区分可核服务回执与不可确认的操作。结果依赖可信身份、事务和服务能力，所测受控场景不保证一般生产授权或所有外部服务正确，未独立复跑。 | Nanjing University of Aeronautics and Astronautics; Jiangsu Police Institute; University College London; Harbin Institute of Technology (Yinbo Yu et al.) | **主题** `安全与攻防` `运行与问责`<br>**标签** `authorization` `身份与授权` `empirical-study` `实证测量` `MCP` |
+| 2026-12-29 | [MemResidue: Measuring Risk Propagation in Evolving Agent Memory](https://arxiv.org/abs/2612.47006)<br>论文 · 产学合作<br>摘要：研究跨三个任务、两次写回检查智能体长期记忆，首任务后隐藏原始来源，再比较保留或移除生成记忆记录的分支。在 18 个模型及 191 个场景中，保留上一代记录使下一代相关风险残留平均增加 12.2 个百分点（问答）和 5.8 个百分点（执行）。另测试三种记忆管理或防护机制。<br>收录理由：相较只看最终行为是否安全，研究独立记录写入状态与后续检索、行为，再用成对干预测量记忆传播。原仓提供场景和主要结果数据；自动评分、三个任务的短观察窗口与整体记录干预不能确定具体风险片段或未来实际伤害，未独立复跑。 | University of Science and Technology of China; KlingAI Research (Jingxian Shuai et al.) | **主题** `应用内部` `安全与攻防` `运行与问责`<br>**标签** `memory` `记忆` `empirical-study` `实证测量` `benchmark` `基准评测` |
+| 2026-12-28 | [Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments](https://arxiv.org/abs/2612.45209)<br>论文 · 厂商<br>摘要：架构将确定性、外部和概率性调用分类，模型只选择登记工具及可信字段，代码校验计划和工具哈希，限制未经校验的概率性输出进入受控参数，并记录无模型回放所需证据。合成任务中 17/20 次匹配参考结果，17 条成功记录均可无模型回放；128 次变更控制试验中，有强制控制的 64 次未观察到禁止变更。<br>收录理由：相较只靠提示约束或一般工具权限，原文将固定计算、模型规划、校验与可回放记录分别实现，并用独立观察比较提示与执行层限制。作者声明观点不代表署名机构；外部响应快照、外部日志锚定等尚未实现；进程内受限接口和合成两动作场景不证明生产隔离或监管合规；代码数据需申请，未复跑。 | Manulife (Gopi Balasingam) | **主题** `运行与问责` `安全与攻防` `构造方式`<br>**标签** `authorization` `身份与授权` `risk-framework` `风险框架` `empirical-study` `实证测量` |
 | 2026-12-28 | [Understanding and Improving the Reliability of Completion Claims in Agentic Program Repair](https://arxiv.org/abs/2612.44815)<br>论文 · 产学合作<br>摘要：研究将代码补丁、完成声明与支持该声明的执行证据分别记录。对 24 个 SWE-bench Verified 问题的 1,296 次归档任务进行分析；在 14 个问题的 504 次直接修复中，额外行为检查保留 209 个有测试支持的声明，排除 95 个错误声明，精确率由 43.5% 升至 54.3%。<br>收录理由：相较只评价补丁通过率，论文在固定补丁下比较声明筛选，并审计测试与交付版本的对应关系，区分重新修复带来的变化与复核带来的变化。额外检查为事后编写，仍漏掉 176 个错误声明；基准通过不等于业务正确，未独立复跑。 | AMAP, Alibaba Group; Tongji University (Xikai Yan et al.) | **主题** `构造方式` `运行与问责`<br>**标签** `empirical-study` `实证测量` `benchmark` `基准评测` |
 | 2026-12-28 | [A Framework for Assessing Agentic Software Development Environments](https://arxiv.org/abs/2612.44951)<br>论文 · 产学合作<br>摘要：提出分别评价工程方法、业务知识、设计决策和推进流程的四维框架，按知识是否隐式、文字化、可结构化检查或可形式验证分四级。两名作者独立评定截至 2026 年 10 月选取的工具与公开案例，讨论分歧后形成对照表。<br>收录理由：相较仅以智能体能力或流程名称比较研发工具，原文给出可按知识类别检视的分级标准、案例判断及依据，区分自然语言指令、可执行检查与形式证明。评级来自选取的公开资料（含厂商自述），并非行业全量、实际效果比较或独立实施验证。 | Politecnico di Milano; University of Sannio; JADS/NXP Semiconductors (Alfonso Fuggetta; Damian Andrew Tamburri) | **主题** `构造方式` `运行与问责`<br>**标签** `risk-framework` `风险框架` |
 | 2026-12-28 | [webProgramBench: Can Coding Agents Reconstruct Live Applications from Scratch via Black-Box Interaction?](https://arxiv.org/abs/2612.44359)<br>论文 · 产学合作<br>摘要：对 40 个真实应用设计按前置状态依赖排序的验收流程，先在参考应用上验证生成的测试，再从界面、服务和持久化三层共同检查重建系统。作者报告 14,302 个有效执行测试；五个被测模型的平均测试通过率在三层共同核验时为 27.06%，仅核界面时为 53.85%。<br>收录理由：相较截图或孤立功能测试，论文用同一候选的分层消融衡量不完整验收所产生的差异，要求真实后端状态与用户行为一致。评测未衡量视觉还原、性能等价，也只覆盖已验证的部分功能，未独立复跑。 | National Key Laboratory for Novel Software Technology / School of Artificial Intelligence, Nanjing University; SenseTime (Xuanwang Zhang et al.) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
@@ -366,7 +373,7 @@ rg '商业与组织' index.tsv
 
 **首发**是原文第一次出现的日子：论文取 arXiv v1 的投稿日，代码仓取仓库创建日，网页取互联网档案馆最早快照——快照是**下界**，只能证明该 URL 至少此时已存在。
 
-**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。311 条里实填 84 条。
+**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。318 条里实填 84 条。
 
 **出品方**按原文署名填写，arXiv 取正文首页的机构（HTML 作者块或 PDF 第 1 页）；原文未署机构时写明并附作者名。为读者识别来源，能由出处核实且有帮助时，另按「出品方（品牌；代表产品/项目）」显示；品牌与出品方同名时省去重复品牌。无关或无法核实的条目留空，不从标题猜关联。
 
@@ -378,25 +385,25 @@ rg '商业与组织' index.tsv
 
 **体裁**：6 选一，互斥。
 
-`论文`（180） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（50）
+`论文`（187） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（50）
 
 `论文` 发在 arXiv、会议、期刊上的｜`规范` 约束他人的规范文本，协议规范、风险框架、监管文件、行业基线、API 政策｜`文档` 出品方自家的说明，开发者文档、官网说明页、产品页、定价页｜`清单` 第三方汇编的清单、时间线、评分表｜`报告` 有方法有数据的调研或评估出版物｜`文章` 单篇观点、公告、工程博客。
 
 **出品方类型**：8 选一，互斥。
 
-`学界`（88） ｜ `厂商`（132） ｜ `产学合作`（45） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（9） ｜ `个人`（20）
+`学界`（91） ｜ `厂商`（134） ｜ `产学合作`（47） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（9） ｜ `个人`（20）
 
 先看有没有混：同时含大学院所与公司归 `产学合作`，只含其一归 `学界` 或 `厂商`。标准化机构与协议项目归 `标准组织`，非营利组织与独立研究组织归 `社区与非营利`，个人署名或原文未署机构归 `个人`。
 
-**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，311 条里有 176 条是这样，同一条出现在两个区不是重复收录。
+**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，318 条里有 183 条是这样，同一条出现在两个区不是重复收录。
 
 - `界面与接入`（31 条）
-- `应用内部`（26 条）
-- `构造方式`（205 条）
-- `安全与攻防`（59 条）
-- `运行与问责`（117 条）
-- `协议与生态`（36 条）
-- `商业与组织`（26 条）
+- `应用内部`（27 条）
+- `构造方式`（210 条）
+- `安全与攻防`（62 条）
+- `运行与问责`（122 条）
+- `协议与生态`（37 条）
+- `商业与组织`（28 条）
 
 `安全与攻防` 与 `运行与问责` 的分界：材料谈的是**怎么被攻破、怎么防住**（威胁、漏洞、越权、隔离、安全普查），还是**跑起来之后谁管、按什么规矩管、出事谁负责**（法规、风险框架、可观测、管控面、责任边界）。
 
@@ -404,7 +411,7 @@ rg '商业与组织' index.tsv
 
 | 英文标签 | 中文别名 | 条目数 |
 |---|---|---:|
-| `MCP` | — | 39 |
+| `MCP` | — | 41 |
 | `A2A` | — | 3 |
 | `ACP` | — | 1 |
 | `registry` | `注册表` | 3 |
@@ -415,17 +422,17 @@ rg '商业与组织' index.tsv
 | `RAG` | `检索增强` | 9 |
 | `skills` | `技能` | 20 |
 | `plugins` | `插件` | 2 |
-| `memory` | `记忆` | 6 |
+| `memory` | `记忆` | 7 |
 | `sandbox` | `沙箱` | 15 |
-| `observability` | `可观测` | 23 |
+| `observability` | `可观测` | 24 |
 | `computer-use` | `计算机操作` | 7 |
 | `decision-model` | `决策模型` | 2 |
-| `orchestration` | `编排` | 67 |
-| `authorization` | `身份与授权` | 35 |
+| `orchestration` | `编排` | 68 |
+| `authorization` | `身份与授权` | 37 |
 | `regulation` | `法规` | 5 |
-| `risk-framework` | `风险框架` | 13 |
-| `benchmark` | `基准评测` | 70 |
-| `empirical-study` | `实证测量` | 129 |
+| `risk-framework` | `风险框架` | 14 |
+| `benchmark` | `基准评测` | 72 |
+| `empirical-study` | `实证测量` | 136 |
 | `survey` | `综述` | 6 |
 | `curated-list` | `资源清单` | 5 |
 | `pricing` | `定价` | 4 |

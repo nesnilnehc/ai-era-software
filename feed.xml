@@ -7,7 +7,46 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Wed, 30 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] 需求留了几种合理做法，AI 什么时候应该先问人？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0010</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0010:8f2a46f7b508c76d2ea4f836</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-31（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：新增重复导入处理。旧代码遇到同编号时覆盖记录，用户只说“支持导入”，未说明重复时覆盖还是拒绝。团队要决定让助手先按旧约定推进，还是把影响数据保留的选择暂停交给负责人。
+已知：论文在 11 个仓库、50 项任务的 95 项待定行为上，比较三个模型的提问及实现。无唯一先例的决定被提出澄清的比例为 44.8%，有先例为 22.0%；两款模型明确澄清后的实现正确率为 98.1% 和 94.2%。澄清行为是模型自行选择，不是随机干预。
+未知：真实项目中，事前一次确认、实施过程中按风险确认、直接沿用惯例各自的等待时间、返工和错误行为差多少仍未知。旧惯例是否符合新用户意图，需要负责人或可信规格确定；论文只使用一个框架、单轮澄清。划分高影响与低影响的标准也需按业务测试。
+候选：A 沿用可核实的旧代码惯例，记录假定并继续可逆工作。；B 高影响或缺乏依据的业务选择先问负责人，其余独立推进。</description>
+      <category>构造方式</category>
+      <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[问题] 修一个缺陷，让两个模型分别写，还是把额度留给独立验收？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0009</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0009:325619552c4ae5a4b76b788f</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-31（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：修复重复导入导致重复入账的缺陷。团队要决定把有限的 AI 额度用于一个实现加独立验收，还是先让两个模型各自实现，再在独立验收中比较。两种做法都必须核对原业务要求，不以两个模型同意就放行。
+已知：在 500 项 SWE-bench Verified 缺陷上采用同一框架，每种模型独立生成六次。GPT-5 与 Claude Opus 4.7 的各六次运行在原测试结果全部一致的 208 项中，174 项通过增强测试，仍有 34 项未通过。该研究评估独立生成的补丁，不是让第二个模型审查第一份补丁；增强测试也可能漏项。 一项程序选择研究报告，在候选和测试固定时，只要能证明没跑的测试不会改变预设选择，就可提前停止。12 项函数任务上报告少跑约四分之一测试，仍选出同一程序；并不证明这些程序业务正确。 一项单模型的项目重建研究发现，即使同行智能体另写测试，也可能与实施者共享误解：同行测试并不必然选中隐藏测试表现最佳的实现。
+未知：两种方案在真实业务任务的额外检出、耗时和费用差异还未验证。多个模型相互独立生成的收敛结果是否值得其额外费用，以及何时改用第二模型审查第一份补丁，仍需同一任务对照。该研究没有验证第二模型审查的效果。 尚未知该机制对仓库级测试成本是否有帮助，也不证明可以省去独立业务验收或让双实现总体更省额度。 这项研究没有让两种不同模型审查同一补丁，也未在固定预算下直接比较本问题 A/B。
+候选：A 一个模型完成修复，另由独立验收者按原要求检查；B 两个不同模型各自生成修复，再独立测试和比较</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[问题] AI 任务已取消，谁来确认临时环境真的关了？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0005</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0005:0dee350a9b07ec7a1bb64dc6</guid>
+      <pubDate>Thu, 31 Dec 2026 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2026-12-31（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：代码助手申请临时环境后，你点了取消。界面可以先显示任务停止，但运维还得确定环境没有继续占用。要决定的是：交给后端到期回收，还是让调度器主动找回并核查？
+已知：18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。另一套 Kubernetes 试验中，使用归属校验保住了同名但属于他人的环境（40/40）；无条件删除的对照组在 40/40 次同名冲突试验中均误删。 另一项中断恢复研究说明，已发起的调用可能在显示取消或失败后继续执行；如有明确状态查询，再决定重试，不能只相信客户端的中断提示。
+未知：两篇研究的后端和条件不同，不能比较主动查找与到期回收的速度、占用和误删率；也未证明创建后断线时，指定后端能始终找齐残留且正确区分重试。 该研究测试重复副作用，不直接比较到期回收和主动清理，未证明具体云端环境的回收结果。
+候选：A 后端按事先约定的期限回收，值守方到期查证。；B 调度器凭创建前登记的本次尝试编号，主动找回并取消残留环境。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] 测试全过，怎么发现有一条需求其实没被验到？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0007</link>
@@ -34,16 +73,71 @@
       <category>运行与问责</category>
     </item>
     <item>
-      <title>[问题] 修一个缺陷，让两个模型分别写，还是把额度留给独立验收？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0009</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0009:6860715e9eda39cff70ee0ef</guid>
-      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-28（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：修复重复导入导致重复入账的缺陷。团队要决定把有限的 AI 额度用于一个实现加独立验收，还是先让两个模型各自实现，再在独立验收中比较。两种做法都必须核对原业务要求，不以两个模型同意就放行。
-已知：在 500 项 SWE-bench Verified 缺陷上采用同一框架，每种模型独立生成六次。GPT-5 与 Claude Opus 4.7 的各六次运行在原测试结果全部一致的 208 项中，174 项通过增强测试，仍有 34 项未通过。该研究评估独立生成的补丁，不是让第二个模型审查第一份补丁；增强测试也可能漏项。 一项程序选择研究报告，在候选和测试固定时，只要能证明没跑的测试不会改变预设选择，就可提前停止。12 项函数任务上报告少跑约四分之一测试，仍选出同一程序；并不证明这些程序业务正确。
-未知：两种方案在真实业务任务的额外检出、耗时和费用差异还未验证。多个模型相互独立生成的收敛结果是否值得其额外费用，以及何时改用第二模型审查第一份补丁，仍需同一任务对照。该研究没有验证第二模型审查的效果。 尚未知该机制对仓库级测试成本是否有帮助，也不证明可以省去独立业务验收或让双实现总体更省额度。
-候选：A 一个模型完成修复，另由独立验收者按原要求检查；B 两个不同模型各自生成修复，再独立测试和比较</description>
+      <title>[资料] Tell Only What You Know: An Empirical Study of How Coding-Agent Harnesses Report Interrupted Tool Calls</title>
+      <link>https://arxiv.org/abs/2612.46686</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:ccf4110c4bf17b91d23b95550cdda808ae8516594c7904073e53a994eeca27df</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究用 HarnessCheck 注入停止、崩溃及超时，比较实际副作用、执行器掌握的事实和恢复后的消息。在 15 套编码执行框架的 16 个版本、226 个场景中，144 个报告违反知识边界；五套框架与五模型族的对照中，保留调用记录并准确报告未知使重复动作由 203/315 降至 11/314。
+收录理由：相较仅记录取消或重试，研究把已开始调用、未知结果、仍在运行和服务端可查询状态分开，并实测恢复消息与状态查询对重复副作用的影响。消息修补不能保证远端工作终止；Linux 容器和模拟服务限制外推，复现包拟发表时开放，未独立复跑。</description>
       <category>构造方式</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] MemResidue: Measuring Risk Propagation in Evolving Agent Memory</title>
+      <link>https://arxiv.org/abs/2612.47006</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:c2bab787ee0e57b133c2898f08dedbecfe7c68dc4af13c3d92c9acfc6097736b</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究跨三个任务、两次写回检查智能体长期记忆，首任务后隐藏原始来源，再比较保留或移除生成记忆记录的分支。在 18 个模型及 191 个场景中，保留上一代记录使下一代相关风险残留平均增加 12.2 个百分点（问答）和 5.8 个百分点（执行）。另测试三种记忆管理或防护机制。
+收录理由：相较只看最终行为是否安全，研究独立记录写入状态与后续检索、行为，再用成对干预测量记忆传播。原仓提供场景和主要结果数据；自动评分、三个任务的短观察窗口与整体记录干预不能确定具体风险片段或未来实际伤害，未独立复跑。</description>
+      <category>应用内部</category>
+      <category>安全与攻防</category>
+      <category>运行与问责</category>
+    </item>
+    <item>
+      <title>[资料] Beyond SDK Upgrades: Migration Responses and Protocol Support in the MCP Ecosystem</title>
+      <link>https://arxiv.org/abs/2612.46586</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:b8bf6fc3b2074763ef3280e2ce97b4ab2a34105497a284cf8d75d09adbfb7763</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究分析 32,939 个 GitHub 仓库的 MCP SDK v2 采用信号、v1 上限约束以及源码推断的协议支持。人工核对确认至少 8.6% 的可分类 TypeScript v2 服务仍只提供旧协议；观察窗口内匹配对照的 30 日采用信号比例为 32.1% 与 31.0%。
+收录理由：相较只统计依赖升级，研究依据两种 SDK 的服务入口区分依赖声明、协议支持和功能实现。版本上限的比较随匹配与同日事件处理而变化，并非因果证明；源码推断不等于已部署服务的握手或功能实测，未独立复跑。</description>
+      <category>协议与生态</category>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] AgenticOps: Accepting the Work of Coding Agents on Evidence, Not Agreement</title>
+      <link>https://arxiv.org/abs/2612.45715</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:745d852786ede1070c1abdb3974232afebc70bb6f4fc5e262a660427739bd476</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+提出事前固定验收要求、记录任务归属和交接提交、按拟合并版本检查，并区别发现缺陷与批准变更。在七个项目 21 份独立实现中，14 份通过所有自写测试，仅一份同时通过全部隐藏测试；15 组同行测试对比中，9 组偏向隐藏测试表现较低的实现。另分析六周组织合并记录。
+收录理由：相较一般智能体追踪与相互复核，材料明确验收独立于实施者及回读确切版本的工程规则，并比较自写、同行及隐藏测试。受控比较使用一个模型，多数每配置每任务仅运行一次，现场记录含人工变更且有自选偏差，不证明异模型复核优越或实际组织因果收益，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
+      <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[资料] When Requirements Leave Choices Open: How Coding Agents Ask, Assume, and Implement</title>
+      <link>https://arxiv.org/abs/2612.46079</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:48c481e415a7f750e3dd8b0923306c48b94e93e0ac0cc70049a16b832adba419</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+DClar-Bench 在 11 个仓库的 50 项实现任务中记录 95 项未定业务行为，分别检查智能体是否提问、是否精准澄清及最终补丁实现。三个模型使用同一 OpenHands；无唯一仓库先例的决定被提出澄清的比例为 44.8%，有明确先例时为 22.0%。两款模型明确澄清后的实现正确率为 98.1% 和 94.2%。
+收录理由：相较只按最终测试通过率评价需求处理，研究区分需求是否明示待定项、仓库是否提供先例及错误选择后果，再检查实际实现。澄清与未澄清非随机分配，单轮、单框架、部分细分样本较小；未证明强制提问的因果收益或真实企业效果，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[资料] HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents</title>
+      <link>https://arxiv.org/abs/2612.45906</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:33e972b803d61813d54101175c1b187b8b4867d0b6b7d86c78995a403ac320a1</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+框架为每项有历史状态的授权规则声明逻辑归属对象，检查存储键与生命周期是否匹配，并在外部操作前以事务协调并发及恢复。作者在 2,304 个基准场景及 SDK、MCP、进程故障等试验中报告，60 次一次性授权竞争均仅放行一次；可幂等和查询的 360 次恢复均完成且无重复，不可查询的 180 次保持待核状态。
+收录理由：相较仅使用会话 ID 或请求 ID 保存授权历史，论文单独验证同一授权跨会话及不同归属共用通道的错误，并区分可核服务回执与不可确认的操作。结果依赖可信身份、事务和服务能力，所测受控场景不保证一般生产授权或所有外部服务正确，未独立复跑。</description>
+      <category>安全与攻防</category>
       <category>运行与问责</category>
     </item>
     <item>
@@ -77,6 +171,18 @@
       <description>原文首发日期：2026-12-28。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 对 40 个真实应用设计按前置状态依赖排序的验收流程，先在参考应用上验证生成的测试，再从界面、服务和持久化三层共同检查重建系统。作者报告 14,302 个有效执行测试；五个被测模型的平均测试通过率在三层共同核验时为 27.06%，仅核界面时为 53.85%。
 收录理由：相较截图或孤立功能测试，论文用同一候选的分层消融衡量不完整验收所产生的差异，要求真实后端状态与用户行为一致。评测未衡量视觉还原、性能等价，也只覆盖已验证的部分功能，未独立复跑。</description>
+      <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] Separating Deterministic and Probabilistic Tool Calls: Enforced Controls for Agentic Systems in Model-Risk-Regulated Environments</title>
+      <link>https://arxiv.org/abs/2612.45209</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:324beca718d57ebc780315393271d4b5c3f6826b6f839d43e84e875893905c4a</guid>
+      <pubDate>Mon, 28 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-28。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+架构将确定性、外部和概率性调用分类，模型只选择登记工具及可信字段，代码校验计划和工具哈希，限制未经校验的概率性输出进入受控参数，并记录无模型回放所需证据。合成任务中 17/20 次匹配参考结果，17 条成功记录均可无模型回放；128 次变更控制试验中，有强制控制的 64 次未观察到禁止变更。
+收录理由：相较只靠提示约束或一般工具权限，原文将固定计算、模型规划、校验与可回放记录分别实现，并用独立观察比较提示与执行层限制。作者声明观点不代表署名机构；外部响应快照、外部日志锚定等尚未实现；进程内受限接口和合成两动作场景不证明生产隔离或监管合规；代码数据需申请，未复跑。</description>
+      <category>运行与问责</category>
+      <category>安全与攻防</category>
       <category>构造方式</category>
     </item>
     <item>
@@ -500,19 +606,6 @@ Roblox 报告其代码评审平台如何按仓库和改动路径匹配团队标�
       <description>原文首发日期：2026-12-08。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
 作者从 51 份指令材料中提取 771 条流程要求，再从框架和任务指令选出的 16 条规则中评估 14 条强制规则，用四个模型在同一 mini-SWE-agent 框架上执行 100 项 SWE-bench Pro 任务。模型评审读取执行轨迹；原始规则下，作者报告平均遵守率为 38.4% 至 52.5%，未触发规则条件也计为遵守。
 收录理由：与检查最终补丁或评估维护性不同，论文对照原始、删除及反转后的指令，检查智能体在执行时是否做了指定步骤、顺序是否正确。可核论文的样本、规则与判分边界；这不是全部 771 条规则的执行结果，本仓未独立重跑。</description>
-      <category>构造方式</category>
-      <category>运行与问责</category>
-    </item>
-    <item>
-      <title>[问题] AI 任务已取消，谁来确认临时环境真的关了？</title>
-      <link>https://ai-era-software.nesnilnehc.top/#Q-0005</link>
-      <guid isPermaLink="false">urn:ai-era-software:question:Q-0005:a459793415937723b6ab1f8d</guid>
-      <pubDate>Mon, 07 Dec 2026 00:00:00 GMT</pubDate>
-      <description>问题实质修订日期：2026-12-07（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
-研究价值：示意：代码助手申请临时环境后，你点了取消。界面可以先显示任务停止，但运维还得确定环境没有继续占用。要决定的是：交给后端到期回收，还是让调度器主动找回并核查？
-已知：18 次受控试验中，6 次在后端受理后、客户端收到编号前取消，目标均保留超过 30 秒。3 个有期限的目标由后端回收，另 3 个在观察结束后由管理员清除。另一套 Kubernetes 试验中，使用归属校验保住了同名但属于他人的环境（40/40）；无条件删除的对照组在 40/40 次同名冲突试验中均误删。
-未知：两篇研究的后端和条件不同，不能比较主动查找与到期回收的速度、占用和误删率；也未证明创建后断线时，指定后端能始终找齐残留且正确区分重试。
-候选：A 后端按事先约定的期限回收，值守方到期查证。；B 调度器凭创建前登记的本次尝试编号，主动找回并取消残留环境。</description>
       <category>构造方式</category>
       <category>运行与问责</category>
     </item>
