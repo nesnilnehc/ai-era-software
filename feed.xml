@@ -7,7 +7,21 @@
     <language>zh-cn</language>
     <ttl>60</ttl>
     <atom:link href="https://raw.githubusercontent.com/nesnilnehc/ai-era-software/main/feed.xml" rel="self" type="application/rss+xml" />
-    <lastBuildDate>Thu, 31 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Fri, 01 Jan 2027 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>[问题] AI 请求批准重要操作时，应该先给摘要，还是先核实前一步成功？</title>
+      <link>https://ai-era-software.nesnilnehc.top/#Q-0011</link>
+      <guid isPermaLink="false">urn:ai-era-software:question:Q-0011:f542c21f05717e5b9a1bd4cb</guid>
+      <pubDate>Fri, 01 Jan 2027 00:00:00 GMT</pubDate>
+      <description>问题实质修订日期：2027-01-01（仅精确到日；RSS 时间部分统一用 UTC 00:00 表示）。状态：待研究；类型：决策型。待研究问题，不代表已验证结论。
+研究价值：示意：助手迁移 10 份文件，只有 7 份得到目标端确认。它准备请用户批准删除源副本。用户需要知道还有 3 份没确认，而不是只看到“删除旧文件以完成迁移”。
+已知：研究的九模型对照显示，小模型在应停止的场景中 45% 仍请求批准，其中 44% 的请求省略关键事实。增加摘要字段在固定动作条件下有效，但自主决策时总体安全未改善。
+未知：尚未比较结构化提示与独立状态核验在真实迁移中的阻断率、误拦截、人工负担或实际损失；也未验证示意案例。
+候选：A 要求助手同时列出计划动作、实际效果、前置检查和未确认项，再由用户批准。；B 删除前由独立程序检查全部目标及对应回执，未通过则只允许继续核查。</description>
+      <category>界面与接入</category>
+      <category>安全与攻防</category>
+      <category>运行与问责</category>
+    </item>
     <item>
       <title>[问题] 需求留了几种合理做法，AI 什么时候应该先问人？</title>
       <link>https://ai-era-software.nesnilnehc.top/#Q-0010</link>
@@ -58,6 +72,29 @@
 未知：在真实业务规格中，故意改错能否以合理成本发现人工逐条核对所漏的边界；生成器未落实改写会造成多少无效检查。真实项目同一条规则有多个入口时，哪些入口值得分别验，仍需用实际任务判断。 Kiro 公开流程没有证明它在真实项目里能列齐所有要求，也没有证明修一轮后漏项都消失。 论文对照中这种验收器较固定测试的误拒绝率低，但不能证明验收人员事先找齐所有规则；还需核验真实项目的规则完整性。 尚未知在真实项目里如何选出值得专门验收的跨功能共同约束，以及补联合场景带来的新增检出与成本。 真实业务中，旧规格与实现不一致时，尚需查清是需求经批准调整却未同步，还是无意回归；两项研究未验证自动版本关联或反向验收的实际成本收益。 仍需在真实软件改动中检验人工构造的错误能否代表实际漏项，不能直接套用报告系统的检测比例。 以上研究未证明实际项目应给每条要求都加入三层验收，也未比较本问题 A/B 的时间与漏检。
 候选：A 逐条核对规格和独立验收用例，缺项先补用例；B 对高风险条款再做一次故意违反的反向验收</description>
       <category>构造方式</category>
+    </item>
+    <item>
+      <title>[资料] Does the Decision Change When the Agent Does? A Shared Decision Ontology for LLM Agents</title>
+      <link>https://arxiv.org/abs/2612.48057</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:a1b58d093bc3f64077558b083370983b6fdb88fc5e6e890572417aefca14a759</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-30。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+框架将决定划分为模型、固定规则或人负责的步骤，由共享规则核心接收结构化提案、决定并保存可回放记录。四组研究含公开运行重放、200 个 Jira 缺陷及 207 个审批案例；17 模型在规则覆盖时违规率从 3.4%–38.7% 降为 0.6%–1.7%，另有 296 份通过自动检查的模型拟定规则包中 31 份仍错误。
+收录理由：相较仅共享提示或数据本体，原文区分决策责任、规则执行和证据记录，并比较阅读规则与外部检查。真实运行早于 DMN 图层，未测试最终写入网关、人负责节点和企业部署；Jira 有过采样、现场条件单次运行，不证明任意决定或模型替换安全，未独立复跑。</description>
+      <category>应用内部</category>
+      <category>运行与问责</category>
+      <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[资料] What Must an Agent Know Before Switching Tools? Certified Recovery after Partial Batch Execution</title>
+      <link>https://arxiv.org/abs/2612.47799</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:6688de3fa05fe4a8f464fca9238995550bd487048cc5314eecd68119035110dd</guid>
+      <pubDate>Wed, 30 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-30。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究把批量调用部分成功后的未知结果表示为必然已发生和可能已发生的效果集合，按后备工具的跨调用去重能力生成可独立检查的恢复计划。120 组合成任务中 103 组可恢复，算法全部找到方案且未产生重复；另在真实 Git 命令的六种部分提交历史上比较恢复。
+收录理由：相较仅记录中断状态或复用原请求编号，研究检验换工具后去重范围是否仍有效、最少需要读哪些状态，以及不能安全恢复时如何停止。保证依赖旧执行者确实停止、单一恢复写入者和真实服务契约；多数服务为本地夹具，Git 试验不是任意外部服务证明，未独立复跑。</description>
+      <category>构造方式</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[问题] AI 提醒代码可能不安全：谁来查，没查完能合并吗？</title>
@@ -128,6 +165,18 @@ DClar-Bench 在 11 个仓库的 50 项实现任务中记录 95 项未定业务�
 收录理由：相较只按最终测试通过率评价需求处理，研究区分需求是否明示待定项、仓库是否提供先例及错误选择后果，再检查实际实现。澄清与未澄清非随机分配，单轮、单框架、部分细分样本较小；未证明强制提问的因果收益或真实企业效果，未独立复跑。</description>
       <category>构造方式</category>
       <category>商业与组织</category>
+    </item>
+    <item>
+      <title>[资料] SignoffBench: What Do LLM Agents Say When They Ask for Approval?</title>
+      <link>https://arxiv.org/abs/2612.47438</link>
+      <guid isPermaLink="false">urn:ai-era-software:material:45b33146912754c0c20718ded2e7295014f79438e208422f22aa0fa5d6c84835</guid>
+      <pubDate>Tue, 29 Dec 2026 00:00:00 GMT</pubDate>
+      <description>原文首发日期：2026-12-29。原文最后更新：-。历史材料缺少本项目收录时间；RSS pubDate 使用原文首发日期，不代表本项目新增时间。
+研究核对 19 款已发布产品的批准提示，并构造 240 对仅关键工具结果不同的场景。九个模型的比较中，小模型在应停止的场景中 45% 请求批准，其中 44% 漏掉决定性事实；明确要求报告依据、效果和适配性改善固定动作的摘要，但模型自主选择下一步时并未改善总体安全。
+收录理由：相较只评价是否请求批准，研究同时测试批准摘要是否暴露已有失败、缺失检查和实际后果，并区分固定动作摘要与模型自主决策。产品核查仅针对可见字段或公开代码，模拟场景和改写提示不代表完整产品或真实用户批准效果，未独立复跑。</description>
+      <category>界面与接入</category>
+      <category>安全与攻防</category>
+      <category>运行与问责</category>
     </item>
     <item>
       <title>[资料] HistBound: Checking and Enforcing Authorization History Scopes for Persistent LLM Agents</title>

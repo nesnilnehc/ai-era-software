@@ -1628,6 +1628,96 @@
           ]
         }
       ]
+    },
+    {
+      "id": "Q-0011",
+      "title": "AI 请求批准重要操作时，应该先给摘要，还是先核实前一步成功？",
+      "kind": "决策型",
+      "topics": [
+        "界面与接入",
+        "安全与攻防",
+        "运行与问责"
+      ],
+      "tags": [
+        "human-review",
+        "retry-evidence"
+      ],
+      "basis": "SignoffBench 对 19 款产品批准提示的核查及 240 对案例显示，模型可能在上一步失败时仍请求批准，并漏报决定人是否应停止的事实。",
+      "value": "示意：助手迁移 10 份文件，只有 7 份得到目标端确认。它准备请用户批准删除源副本。用户需要知道还有 3 份没确认，而不是只看到“删除旧文件以完成迁移”。",
+      "known": "研究的九模型对照显示，小模型在应停止的场景中 45% 仍请求批准，其中 44% 的请求省略关键事实。增加摘要字段在固定动作条件下有效，但自主决策时总体安全未改善。",
+      "unknown": "尚未比较结构化提示与独立状态核验在真实迁移中的阻断率、误拦截、人工负担或实际损失；也未验证示意案例。",
+      "next_step": "用虚构编号的 10 份文件，在同一环境制造全部成功、部分成功和结果未知三类状态。比较 A/B 的误批准、正确停止、人工核对时间；不操作真实资料。对照目标端独立清单和回执，不用助手自己的摘要作标准答案。",
+      "status": "待研究",
+      "updated": "2027-01-01",
+      "merged_into": null,
+      "history": [
+        {
+          "date": "2027-01-01",
+          "reason": "新增批准前真实状态核对问题，区别 Q-0010 的未定需求澄清和 Q-0005 的环境回收；复用人工复核与重试证据标签。"
+        }
+      ],
+      "sources": [
+        {
+          "id": "signoffbench-approval-fields",
+          "title": "SignoffBench（§3.4、§5、局限）",
+          "url": "https://arxiv.org/html/2612.47438v1",
+          "checked": "2027-01-01",
+          "evidence": "核对产品字段、成对场景、固定动作与自主决策结果及局限；论文报告模型摘要，不是实际迁移或用户批准实验。"
+        }
+      ],
+      "basis_refs": [
+        "signoffbench-approval-fields"
+      ],
+      "known_refs": [
+        "signoffbench-approval-fields"
+      ],
+      "next_step_refs": [
+        "signoffbench-approval-fields"
+      ],
+      "checks": [
+        {
+          "id": "V-001",
+          "date": "2027-01-01",
+          "result": "实际核读论文摘要、产品核查和局限，区分摘要改善与自主停止行为；未独立复跑。",
+          "source_refs": [
+            "signoffbench-approval-fields"
+          ]
+        }
+      ],
+      "options": [
+        {
+          "id": "A",
+          "content": "要求助手同时列出计划动作、实际效果、前置检查和未确认项，再由用户批准。",
+          "basis": "待评估做法：助手说明 7/10 已确认、3 份待核，并给出保留源文件的选择。",
+          "evidence_needed": "未知状态和失败事实是否如实呈现；用户能否辨别删除仍不安全。",
+          "conditions": "能看到完整工具回执并明确标注未知。",
+          "cost": "实现较轻，但摘要可能漏报关键事实。",
+          "basis_refs": [
+            "signoffbench-approval-fields"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "signoffbench-approval-fields"
+          ]
+        },
+        {
+          "id": "B",
+          "content": "删除前由独立程序检查全部目标及对应回执，未通过则只允许继续核查。",
+          "basis": "待评估做法：目标清单必须有 10/10 唯一对应且内容核验通过；有未知便不展示删除批准选项，列出待核差异。",
+          "evidence_needed": "测量不同失败状态的误拦截、漏拦截及人工等待；核实服务真实状态不是过期缓存。",
+          "conditions": "目标端具有可验证的完整清单和可靠状态查询。",
+          "cost": "需实现校验与异常处理，部分服务可能无法提供充分证据。",
+          "basis_refs": [
+            "signoffbench-approval-fields"
+          ],
+          "evidence_refs": [],
+          "counter_refs": [],
+          "target_refs": [
+            "signoffbench-approval-fields"
+          ]
+        }
+      ]
     }
   ],
   "tag_vocabulary": {
