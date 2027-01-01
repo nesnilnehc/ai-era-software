@@ -18,7 +18,7 @@
 
 - **要交互探索**：[AI 重构软件 · 一手材料](https://ai-era-software.nesnilnehc.top)，公开访问，无需登录。提供七主题导览、材料关系图（手机端为主题分支图）、搜索筛选和原文入口。
 
-- **要数据**：[`index.tsv`](index.tsv)，321 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
+- **要数据**：[`index.tsv`](index.tsv)，325 条 × 12 列，制表符分隔。列为 首发日期／最后更新／标题／出品方／体裁／出品方类型／主题／标签／出处／摘要／收录理由／出品方品牌与代表产品/项目；主题与标签列内用 `|` 分隔多值，标签同时含英文正名与中文别名，两种写法都能 grep。
 
 - **要翻看**：本页下方的[清单表](#清单按发布时间倒序)，按首发时间倒序。
 
@@ -37,9 +37,9 @@ rg 'MCP' index.tsv
 rg '商业与组织' index.tsv
 ```
 
-**抓取记录最近更新：2026-09-23**——140／321 条有与当前出处一致的抓取记录，其余 181 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
+**抓取记录最近更新：2026-09-23**——140／325 条有与当前出处一致的抓取记录，其余 185 条只给链接。各条的实际抓取日期见 [`meta/fetched.tsv`](meta/fetched.tsv)。
 
-**内容摘要：319／321 条已核实补齐**——摘要只概括原文事实，不含评价。
+**内容摘要：323／325 条已核实补齐**——摘要只概括原文事实，不含评价。
 
 以下条目暂不提供摘要：
 
@@ -50,6 +50,10 @@ rg '商业与组织' index.tsv
 
 | 日期 | 材料 | 出品方（品牌；代表产品/项目） | 分类 |
 |---|---|---|---|
+| 2026-12-31 | [Can We Catch Silent Handoff Failures in Agent Teams Before Code Exists? A Metamorphic Testing Approach](https://arxiv.org/abs/2612.51150)<br>论文 · 学界<br>摘要：GraphMeta 对智能体之间的字段映射和模块依赖交接做语义等价的改写；追踪字段来源及间接依赖，用不一致定位应优先核查的位置。作者报告在 152 项后续 SQL 失败中预先发现 51 项，原样重问发现 8 项；对 Python 导入图比直接邻接检查多发现 46 个错误模块。<br>收录理由：相较仅检验交接字段齐全或重复询问，论文在代码生成之前比较等价输入的来源关系，并展示如何把不一致转成针对性测试。64 张表来自 16 个数据集，固定工作流与依赖图不代表任意文本或动态工具流程；稳定但错误的映射仍可能漏过，未独立复跑。 | Southeast University; Peking University; East China Normal University; The Chinese University of Hong Kong; Chinese Academy of Sciences (Ruiyang Huang et al.) | **主题** `构造方式` `运行与问责`<br>**标签** `orchestration` `编排` `benchmark` `基准评测` `empirical-study` `实证测量` |
+| 2026-12-31 | [SWE-Unship: When Passing Tests Should Fail](https://arxiv.org/abs/2612.50871)<br>论文 · 学界<br>摘要：研究在 11 种编程语言的 160 项任务中检验撤销已实现功能并保留相邻行为，其中 71 项只撤销、89 项同时新增功能。验收要求原功能在改前可用、改后按指定原因拒绝，保留与新增功能也通过。13 款模型在 Claude Code 下两轮任务 Pass@1 均值分别为 43.2% 和 29.7%。<br>收录理由：区别于只检查最终规格或旧测试是否全绿，原文把经批准的功能退休、保留行为和新增行为分开验收。15 个 6–24 轮任务没有模型在该框架下全部通过；评价基于选取任务、固定环境，完整复现需要容器与外部验证服务，未证明任意项目的失败率，未独立复跑。 | Tsinghua University; National University of Singapore; Peking University; Stanford University; The Chinese University of Hong Kong; University of Science and Technology of China; Zhejiang University; The University of Hong Kong; University of California, Berkeley (Leqi Zheng et al.) | **主题** `构造方式`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` |
+| 2026-12-31 | [SWE-Steer: Evaluating Agent Correction from Error-State Software Engineering Sessions](https://arxiv.org/abs/2612.50907)<br>论文 · 学界<br>摘要：把四种基准中 82 次自然求解失败保存为工作区和只读轨迹，每次以相同状态比较自行诊断与增加已观察行为差异的反馈，共 164 项任务、13,940 次运行。作者报告 Claude Code 下无额外反馈成功率为 4.9%–38.8%，补充反馈后各模型提高 27.4–43.8 个百分点。<br>收录理由：相较从干净工作区重试或只交付总结，研究固定真实失败状态，单独比较可观察错误反馈的增量，并检查完整恢复与独立验收。全部失败来自同一生成模型，包含模型辅助验收的 68 项尚待多评审一致性审计；快照不含进程内状态，数据页本次无法读出，未独立复跑。 | Tsinghua University; National University of Singapore; Peking University; Stanford University; The Chinese University of Hong Kong; University of Science and Technology of China; Zhejiang University; The University of Hong Kong; University of California, Berkeley (Fang Niu et al.) | **主题** `构造方式` `运行与问责`<br>**标签** `benchmark` `基准评测` `empirical-study` `实证测量` `context-engineering` `上下文工程` |
+| 2026-12-31 | [Two Parsers, One Tool Call: Measuring Whether Agent Governance Layers See the Arguments the Tool Receives](https://arxiv.org/abs/2612.50997)<br>论文 · 学界<br>摘要：研究用构造的工具参数在本地模拟模型输出，比较 14 个执行框架及八种治理配置的检查值与工具实际接收值。4,242 次记录中发现执行值不一致可改变授权决定；14 个前置观察点中 502/746 项与执行值相同，已测的校验后观察点均一致。<br>收录理由：相较只验证是否调用授权规则，原文测量检查对象是否与实际执行参数一致，并将误拦和漏拦区分；建议对已校验参数再次核对。样本为边界夹具，模拟传输及固定版本限制外推，作者自有系统仅测部分且无法从附件完整复现，未测实际部署，未独立复跑。 | Golden Gate University (Animesh Shaw) | **主题** `安全与攻防` `运行与问责` `构造方式`<br>**标签** `tool-interface` `工具接口` `authorization` `身份与授权` `empirical-study` `实证测量` |
 | 2026-12-30 | [What Must an Agent Know Before Switching Tools? Certified Recovery after Partial Batch Execution](https://arxiv.org/abs/2612.47799)<br>论文 · 厂商<br>摘要：研究把批量调用部分成功后的未知结果表示为必然已发生和可能已发生的效果集合，按后备工具的跨调用去重能力生成可独立检查的恢复计划。120 组合成任务中 103 组可恢复，算法全部找到方案且未产生重复；另在真实 Git 命令的六种部分提交历史上比较恢复。<br>收录理由：相较仅记录中断状态或复用原请求编号，研究检验换工具后去重范围是否仍有效、最少需要读哪些状态，以及不能安全恢复时如何停止。保证依赖旧执行者确实停止、单一恢复写入者和真实服务契约；多数服务为本地夹具，Git 试验不是任意外部服务证明，未独立复跑。 | Microsoft (Jiapeng Li) | **主题** `构造方式` `运行与问责`<br>**标签** `tool-interface` `工具接口` `authorization` `身份与授权` `empirical-study` `实证测量` |
 | 2026-12-30 | [Does the Decision Change When the Agent Does? A Shared Decision Ontology for LLM Agents](https://arxiv.org/abs/2612.48057)<br>论文 · 厂商<br>摘要：框架将决定划分为模型、固定规则或人负责的步骤，由共享规则核心接收结构化提案、决定并保存可回放记录。四组研究含公开运行重放、200 个 Jira 缺陷及 207 个审批案例；17 模型在规则覆盖时违规率从 3.4%–38.7% 降为 0.6%–1.7%，另有 296 份通过自动检查的模型拟定规则包中 31 份仍错误。<br>收录理由：相较仅共享提示或数据本体，原文区分决策责任、规则执行和证据记录，并比较阅读规则与外部检查。真实运行早于 DMN 图层，未测试最终写入网关、人负责节点和企业部署；Jira 有过采样、现场条件单次运行，不证明任意决定或模型替换安全，未独立复跑。 | MiiN Labs (Viet-Cuong Huynh; Han Vu; Phat Nguyen; Tai Huynh) | **主题** `应用内部` `运行与问责` `商业与组织`<br>**标签** `ontology` `本体` `decision-model` `决策模型` `MCP` `empirical-study` `实证测量` |
 | 2026-12-29 | [SignoffBench: What Do LLM Agents Say When They Ask for Approval?](https://arxiv.org/abs/2612.47438)<br>论文 · 学界<br>摘要：研究核对 19 款已发布产品的批准提示，并构造 240 对仅关键工具结果不同的场景。九个模型的比较中，小模型在应停止的场景中 45% 请求批准，其中 44% 漏掉决定性事实；明确要求报告依据、效果和适配性改善固定动作的摘要，但模型自主选择下一步时并未改善总体安全。<br>收录理由：相较只评价是否请求批准，研究同时测试批准摘要是否暴露已有失败、缺失检查和实际后果，并区分固定动作摘要与模型自主决策。产品核查仅针对可见字段或公开代码，模拟场景和改写提示不代表完整产品或真实用户批准效果，未独立复跑。 | Delft University of Technology; Sun Yat-sen University (Ziang Ni; Peng Zou) | **主题** `界面与接入` `安全与攻防` `运行与问责`<br>**标签** `authorization` `身份与授权` `empirical-study` `实证测量` `benchmark` `基准评测` |
@@ -376,7 +380,7 @@ rg '商业与组织' index.tsv
 
 **首发**是原文第一次出现的日子：论文取 arXiv v1 的投稿日，代码仓取仓库创建日，网页取互联网档案馆最早快照——快照是**下界**，只能证明该 URL 至少此时已存在。
 
-**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。321 条里实填 84 条。
+**最后更新**默认是 `-`，**只有实际采集到明确信号才填日期**：论文有修订版的取修订日，代码仓取最后推送。未修订的论文、一次性的文章与公告都不拿首发日回填——那是推断，不是采集。325 条里实填 84 条。
 
 **出品方**按原文署名填写，arXiv 取正文首页的机构（HTML 作者块或 PDF 第 1 页）；原文未署机构时写明并附作者名。为读者识别来源，能由出处核实且有帮助时，另按「出品方（品牌；代表产品/项目）」显示；品牌与出品方同名时省去重复品牌。无关或无法核实的条目留空，不从标题猜关联。
 
@@ -388,23 +392,23 @@ rg '商业与组织' index.tsv
 
 **体裁**：6 选一，互斥。
 
-`论文`（190） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（50）
+`论文`（194） ｜ `规范`（15） ｜ `文档`（55） ｜ `清单`（6） ｜ `报告`（5） ｜ `文章`（50）
 
 `论文` 发在 arXiv、会议、期刊上的｜`规范` 约束他人的规范文本，协议规范、风险框架、监管文件、行业基线、API 政策｜`文档` 出品方自家的说明，开发者文档、官网说明页、产品页、定价页｜`清单` 第三方汇编的清单、时间线、评分表｜`报告` 有方法有数据的调研或评估出版物｜`文章` 单篇观点、公告、工程博客。
 
 **出品方类型**：8 选一，互斥。
 
-`学界`（92） ｜ `厂商`（136） ｜ `产学合作`（47） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（9） ｜ `个人`（20）
+`学界`（96） ｜ `厂商`（136） ｜ `产学合作`（47） ｜ `标准组织`（12） ｜ `分析机构`（3） ｜ `投资机构`（2） ｜ `社区与非营利`（9） ｜ `个人`（20）
 
 先看有没有混：同时含大学院所与公司归 `产学合作`，只含其一归 `学界` 或 `厂商`。标准化机构与协议项目归 `标准组织`，非营利组织与独立研究组织归 `社区与非营利`，个人署名或原文未署机构归 `个人`。
 
-**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，321 条里有 186 条是这样，同一条出现在两个区不是重复收录。
+**主题**：什么在被重构，分 7 个区，每条至少一个。**可以多挂，不互斥**——一条材料同时谈两件事就挂两个区，325 条里有 189 条是这样，同一条出现在两个区不是重复收录。
 
 - `界面与接入`（32 条）
 - `应用内部`（28 条）
-- `构造方式`（211 条）
-- `安全与攻防`（63 条）
-- `运行与问责`（125 条）
+- `构造方式`（215 条）
+- `安全与攻防`（64 条）
+- `运行与问责`（128 条）
 - `协议与生态`（37 条）
 - `商业与组织`（29 条）
 
@@ -418,9 +422,9 @@ rg '商业与组织' index.tsv
 | `A2A` | — | 3 |
 | `ACP` | — | 1 |
 | `registry` | `注册表` | 3 |
-| `tool-interface` | `工具接口` | 41 |
+| `tool-interface` | `工具接口` | 42 |
 | `payments` | `支付` | 4 |
-| `context-engineering` | `上下文工程` | 24 |
+| `context-engineering` | `上下文工程` | 25 |
 | `ontology` | `本体` | 7 |
 | `RAG` | `检索增强` | 9 |
 | `skills` | `技能` | 20 |
@@ -430,12 +434,12 @@ rg '商业与组织' index.tsv
 | `observability` | `可观测` | 24 |
 | `computer-use` | `计算机操作` | 7 |
 | `decision-model` | `决策模型` | 3 |
-| `orchestration` | `编排` | 68 |
-| `authorization` | `身份与授权` | 39 |
+| `orchestration` | `编排` | 69 |
+| `authorization` | `身份与授权` | 40 |
 | `regulation` | `法规` | 5 |
 | `risk-framework` | `风险框架` | 14 |
-| `benchmark` | `基准评测` | 73 |
-| `empirical-study` | `实证测量` | 139 |
+| `benchmark` | `基准评测` | 76 |
+| `empirical-study` | `实证测量` | 143 |
 | `survey` | `综述` | 6 |
 | `curated-list` | `资源清单` | 5 |
 | `pricing` | `定价` | 4 |
